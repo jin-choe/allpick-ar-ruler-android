@@ -18,7 +18,7 @@
     <string name="saved_plans_empty">保存された間取り図はありません。AR 計測を開始して最初の 2D/3D 図面を作成しましょう。</string>
     <string name="btn_open_sample">3D 間取りサンプルを見る</string>
     <string name="btn_calibrate_short">基準キャリブレーション</string>
-    <string name="status_calibrated">補正済み %.3fx (%s)</string>
+    <string name="status_calibrated">補正済み %1$.3fx (%2$s)</string>
     <string name="status_uncalibrated">倍率 1.000x · カード/A4 用紙で補正すると精度向上</string>
     <string name="tip_accuracy_title">高精度ハイブリッド AR エンジン</string>
     <string name="tip_accuracy_body">ARCore Raw Depth 深度信頼度マップ、7フレーム中央値手ブレ補正、90° 直角スナップ、基準物キャリブレーションを搭載。明るい場所で床や壁をゆっくりスキャンしてください。</string>

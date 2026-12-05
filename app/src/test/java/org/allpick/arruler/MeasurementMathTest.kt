@@ -2,15 +2,12 @@ package org.allpick.arruler
 
 import org.allpick.arruler.engine.AreaUnit
 import org.allpick.arruler.engine.LengthUnit
-import org.allpick.arruler.engine.MeasureMode
 import org.allpick.arruler.engine.MeasurementMath
 import org.allpick.arruler.engine.PointStabilizer
-import org.allpick.arruler.engine.SavedPlan
 import org.allpick.arruler.engine.Vec2
 import org.allpick.arruler.engine.Vec3
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.util.Locale
@@ -104,28 +101,6 @@ class MeasurementMathTest {
         assertFalse(MeasurementMath.canAutoCloseLoop(start, Vec3(0.05f, 0f, 0.05f), existingPointCount = 2))
         assertTrue(MeasurementMath.canAutoCloseLoop(start, Vec3(0.05f, 0f, 0.05f), existingPointCount = 3))
         assertFalse(MeasurementMath.canAutoCloseLoop(start, Vec3(0.50f, 0f, 0.50f), existingPointCount = 4))
-    }
-
-    @Test
-    fun savedPlan_jsonRoundTripPreservesAllFields() {
-        val original = SavedPlan(
-            id = "plan-123",
-            title = "거실 도면",
-            mode = MeasureMode.FLOORPLAN,
-            createdAtMs = 1700000000000L,
-            points = listOf(Vec3(0f, 0f, 0f), Vec3(4f, 0f, 0f), Vec3(4f, 0f, 3f)),
-            closed = true,
-            ceilingHeightM = 2.45f,
-            scaleFactor = 1.015f
-        )
-        val parsed = SavedPlan.fromJson(original.toJson())
-        assertNotNull(parsed)
-        assertEquals(original.id, parsed!!.id)
-        assertEquals(original.title, parsed.title)
-        assertEquals(original.mode, parsed.mode)
-        assertEquals(original.points.size, parsed.points.size)
-        assertEquals(original.ceilingHeightM, parsed.ceilingHeightM, 0.001f)
-        assertEquals(original.scaleFactor, parsed.scaleFactor, 0.001f)
     }
 
     @Test

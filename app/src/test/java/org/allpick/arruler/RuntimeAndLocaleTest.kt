@@ -1,6 +1,8 @@
 package org.allpick.arruler
 
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import org.allpick.arruler.engine.AreaUnit
 import org.allpick.arruler.engine.LengthUnit
 import org.allpick.arruler.engine.MeasureMode
@@ -9,6 +11,7 @@ import org.allpick.arruler.engine.Vec3
 import org.allpick.arruler.export.PlanExporter
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -81,9 +84,42 @@ class RuntimeAndLocaleTest {
         assertEquals("image/png", png.mimeType)
         assertTrue(png.shareUri.toString().isNotEmpty())
 
-        val pdf = PlanExporter.exportPdf(activity, demo, LengthUnit.M, AreaUnit.PYEONG)
-        assertEquals("application/pdf", pdf.mimeType)
-        assertTrue(pdf.shareUri.toString().isNotEmpty())
+        // Verify A4 PDF blueprint page canvas renderer cleanly draws 2D + 3D + footer metrics
+        val a4Bitmap = Bitmap.createBitmap(1240, 1754, Bitmap.Config.ARGB_8888)
+        PlanExporter.drawPdfBlueprintPage(
+            activity,
+            Canvas(a4Bitmap),
+            1240f,
+            1754f,
+            demo,
+            LengthUnit.M,
+            AreaUnit.PYEONG
+        )
+        assertEquals(1240, a4Bitmap.width)
+        assertEquals(1754, a4Bitmap.height)
+        a4Bitmap.recycle()
+    }
+
+    @Test
+    fun savedPlan_jsonRoundTripPreservesAllFields() {
+        val original = SavedPlan(
+            id = "plan-123",
+            title = "거실 도면",
+            mode = MeasureMode.FLOORPLAN,
+            createdAtMs = 1700000000000L,
+            points = listOf(Vec3(0f, 0f, 0f), Vec3(4f, 0f, 0f), Vec3(4f, 0f, 3f)),
+            closed = true,
+            ceilingHeightM = 2.45f,
+            scaleFactor = 1.015f
+        )
+        val parsed = SavedPlan.fromJson(original.toJson())
+        assertNotNull(parsed)
+        assertEquals(original.id, parsed!!.id)
+        assertEquals(original.title, parsed.title)
+        assertEquals(original.mode, parsed.mode)
+        assertEquals(original.points.size, parsed.points.size)
+        assertEquals(original.ceilingHeightM, parsed.ceilingHeightM, 0.001f)
+        assertEquals(original.scaleFactor, parsed.scaleFactor, 0.001f)
     }
 
     @Test

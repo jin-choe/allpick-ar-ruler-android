@@ -18,7 +18,7 @@
     <string name="saved_plans_empty">No saved floorplans yet. Start an AR measurement to create your first 2D/3D blueprint.</string>
     <string name="btn_open_sample">Preview Demo 3D Plan</string>
     <string name="btn_calibrate_short">Calibrate</string>
-    <string name="status_calibrated">Calibrated %.3fx (%s)</string>
+    <string name="status_calibrated">Calibrated %1$.3fx (%2$s)</string>
     <string name="status_uncalibrated">Scale 1.000x · Tap to calibrate for higher precision</string>
     <string name="tip_accuracy_title">High-Accuracy AR Engine</string>
     <string name="tip_accuracy_body">Uses ARCore Raw Depth + Confidence Map, 7-frame median stabilization, 90° orthogonal snap, and reference-object calibration. Slowly sweep your phone over textured surfaces with good lighting.</string>

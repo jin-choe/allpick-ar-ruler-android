@@ -167,7 +167,7 @@ object PlanExporter {
         drawSummaryFooter(context, canvas, RectF(48f, h - 224f, w - 48f, h - 36f), plan, lengthUnit, areaUnit)
     }
 
-    private fun drawPdfBlueprintPage(
+    internal fun drawPdfBlueprintPage(
         context: Context,
         canvas: Canvas,
         w: Float,

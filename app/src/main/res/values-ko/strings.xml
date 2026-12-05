@@ -18,7 +18,7 @@
     <string name="saved_plans_empty">저장된 평면도가 없습니다. AR 측정을 시작해 첫 2D/3D 도면을 만들어 보세요.</string>
     <string name="btn_open_sample">3D 평면도 샘플 미리보기</string>
     <string name="btn_calibrate_short">기준 보정</string>
-    <string name="status_calibrated">보정 적용됨 %.3fx (%s)</string>
+    <string name="status_calibrated">보정 적용됨 %1$.3fx (%2$s)</string>
     <string name="status_uncalibrated">배율 1.000x · 신용카드/A4 보정으로 정확도 향상</string>
     <string name="tip_accuracy_title">초정밀 하이브리드 AR 엔진</string>
     <string name="tip_accuracy_body">ARCore Raw Depth + 신뢰도 맵, 7프레임 중앙값 떨림 보정, 90° 직각 스냅, 기준 물체 보정을 결합했습니다. 밝은 곳에서 바닥·벽을 천천히 스캔해 주세요.</string>

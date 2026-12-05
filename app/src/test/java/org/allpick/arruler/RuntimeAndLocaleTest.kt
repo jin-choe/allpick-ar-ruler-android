@@ -61,6 +61,14 @@ class RuntimeAndLocaleTest {
     }
 
     @Test
+    @Config(sdk = [34], qualifiers = "hi")
+    fun mainActivity_loadsHindiStrings() {
+        val ctx = RuntimeEnvironment.getApplication()
+        assertEquals("Allpick AR 3D मापक", ctx.getString(R.string.app_name))
+        assertEquals("3D कमरे का नक्शा", ctx.getString(R.string.mode_floorplan))
+    }
+
+    @Test
     fun floorPlanActivity_rendersDemoAndExportsPngAndPdf() {
         val demo = SavedPlan(
             id = "test-room-1",

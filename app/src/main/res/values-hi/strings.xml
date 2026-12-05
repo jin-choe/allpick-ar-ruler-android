@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Allpick AR 3D मापक</string>
+    <string name="home_subtitle">Raw Depth · 3D टेप मापक और फ़्लोर प्लान</string>
+    <string name="lang_dialog_title">भाषा चुनें</string>
+
+    <!-- Modes -->
+    <string name="mode_straight">सीधा टेप माप</string>
+    <string name="mode_straight_desc">रीयल-टाइम रीडआउट के साथ बिंदु-से-बिंदु 3D दूरी</string>
+    <string name="mode_area">बहुभुज और क्षेत्रफल</string>
+    <string name="mode_area_desc">परिमाप और स्वचालित क्षेत्रफल (m² / ft² / pyeong)</string>
+    <string name="mode_floorplan">3D कमरे का नक्शा</string>
+    <string name="mode_floorplan_desc">फ़र्श के कोने + छत की ऊँचाई → 2D/3D ब्लूप्रिंट और PDF</string>
+
+    <!-- Home Sections -->
+    <string name="section_quick_start">माप शुरू करें</string>
+    <string name="section_saved_plans">सहेजे गए माप और नक्शे</string>
+    <string name="saved_plans_empty">अभी कोई सहेजा गया नक्शा नहीं है। अपना पहला 2D/3D ब्लूप्रिंट बनाने के लिए AR माप शुरू करें।</string>
+    <string name="btn_open_sample">डेमो 3D नक्शा देखें</string>
+    <string name="btn_calibrate_short">कैलिब्रेट</string>
+    <string name="status_calibrated">कैलिब्रेटेड %1$.3fx (%2$s)</string>
+    <string name="status_uncalibrated">स्केल 1.000x · अधिक सटीकता के लिए कैलिब्रेट करें</string>
+    <string name="tip_accuracy_title">उच्च-सटीकता AR इंजन</string>
+    <string name="tip_accuracy_body">ARCore Raw Depth + Confidence Map, 7-फ़्रेम मीडियन स्थिरीकरण, 90° समकोण स्नैप और संदर्भ वस्तु कैलिब्रेशन का उपयोग करता है। अच्छी रोशनी में बनावट वाली सतहों पर फ़ोन को धीरे से घुमाएँ।</string>
+
+    <!-- AR Camera HUD -->
+    <string name="conf_high_depth">● उच्च (Raw Depth)</string>
+    <string name="conf_high_plane">● उच्च (सतह लॉक)</string>
+    <string name="conf_medium">● मध्यम (धीरे घुमाएँ)</string>
+    <string name="conf_low">● सतह स्कैन हो रही है…</string>
+    <string name="hint_scan_surface">फ़र्श या दीवार का पता लगाने के लिए फ़ोन को धीरे से दाएँ-बाएँ घुमाएँ।</string>
+    <string name="hint_straight_start">प्रारंभ बिंदु पर निशाना लगाएँ और + दबाएँ</string>
+    <string name="hint_straight_end">अंतिम बिंदु पर निशाना लगाएँ और दूरी लॉक करने के लिए + दबाएँ</string>
+    <string name="hint_area_tap">प्रत्येक कोने पर टैप करें · बंद करने के लिए प्रारंभ बिंदु के पास लौटें</string>
+    <string name="hint_floor_step1">चरण 1/2: कमरे के फ़र्श के कोनों पर टैप करें (90° स्नैप समर्थित)</string>
+    <string name="hint_floor_step2">चरण 2/2: छत के कोने पर निशाना लगाएँ और ऊँचाई पुष्टि करें</string>
+    <string name="hint_magnetic_close">प्रारंभ बिंदु से स्नैप! बंद करने के लिए + दबाएँ</string>
+
+    <!-- AR Controls -->
+    <string name="btn_add_point">बिंदु जोड़ें</string>
+    <string name="btn_lock_height">ऊँचाई सेट करें</string>
+    <string name="btn_undo">पूर्ववत</string>
+    <string name="btn_clear">साफ़ करें</string>
+    <string name="btn_finish">पूर्ण</string>
+    <string name="btn_floor_done">फ़र्श पूर्ण → ऊँचाई</string>
+    <string name="btn_height_preset">प्रीसेट ऊँचाई</string>
+    <string name="snap_90_on">90° स्नैप ON</string>
+    <string name="snap_90_off">90° स्नैप OFF</string>
+    <string name="torch_on">फ़्लैश ON</string>
+    <string name="torch_off">फ़्लैश</string>
+
+    <!-- Calibration Dialog -->
+    <string name="calib_title">संदर्भ स्केल कैलिब्रेशन</string>
+    <string name="calib_desc">Android स्केल विचलन को समाप्त करने के लिए पहले सीधा टेप मोड में किसी ज्ञात वस्तु को मापें, फिर नीचे उसका वास्तविक आकार चुनें।</string>
+    <string name="calib_last_measured">अंतिम माप: %s</string>
+    <string name="calib_no_measure">पहले सीधा टेप मोड में किसी संदर्भ वस्तु (जैसे क्रेडिट कार्ड या A4 कागज़) को मापें, या नीचे मैन्युअल स्केल दर्ज करें।</string>
+    <string name="calib_preset_card">क्रेडिट कार्ड (8.56 cm)</string>
+    <string name="calib_preset_a4">A4 कागज़ की लंबी भुजा (29.7 cm)</string>
+    <string name="calib_preset_meter">1 मीटर रूलर (100.0 cm)</string>
+    <string name="calib_custom_hint">वास्तविक लंबाई (cm)</string>
+    <string name="calib_apply">कैलिब्रेशन लागू करें</string>
+    <string name="calib_reset">रीसेट (1.000x)</string>
+    <string name="calib_applied_toast">कैलिब्रेशन लागू: %.3fx</string>
+    <string name="calib_reset_toast">कैलिब्रेशन 1.000x पर रीसेट किया गया</string>
+
+    <!-- Preset Height Dialog -->
+    <string name="height_preset_title">छत की ऊँचाई चुनें</string>
+    <string name="height_preset_custom">2.40 m (मानक अपार्टमेंट)</string>
+
+    <!-- Floorplan Viewer & Export -->
+    <string name="plan_viewer_title">2D / 3D ब्लूप्रिंट</string>
+    <string name="tab_view_2d">2D ब्लूप्रिंट</string>
+    <string name="tab_view_3d">3D कमरा (घुमाने के लिए खींचें)</string>
+    <string name="btn_export_png">PNG सहेजें</string>
+    <string name="btn_export_pdf">PDF सहेजें</string>
+    <string name="btn_share_plan">साझा करें</string>
+    <string name="btn_rename_plan">नाम बदलें</string>
+    <string name="btn_delete_plan">हटाएँ</string>
+    <string name="rename_dialog_title">नक्शे का नाम बदलें</string>
+    <string name="delete_confirm_title">सहेजा गया नक्शा हटाएँ?</string>
+    <string name="delete_confirm_msg">यह फ़्लोर प्लान आपके डिवाइस से स्थायी रूप से हटा दिया जाएगा।</string>
+    <string name="metric_floor_area">फ़र्श का क्षेत्रफल</string>
+    <string name="metric_perimeter">परिमाप</string>
+    <string name="metric_ceiling_height">छत की ऊँचाई</string>
+    <string name="metric_wall_area">दीवार का क्षेत्रफल</string>
+    <string name="metric_volume">आयतन</string>
+    <string name="section_walls_list">दीवारों की लंबाई</string>
+    <string name="wall_item_label">दीवार %d</string>
+    <string name="export_saved_toast">सहेजा गया: %s</string>
+    <string name="export_failed_toast">निर्यात विफल रहा। कृपया पुनः प्रयास करें।</string>
+    <string name="default_room_title">कमरे का नक्शा %s</string>
+    <string name="default_measure_title">माप %s</string>
+    <string name="demo_plan_title">डेमो लिविंग रूम (3D नमूना)</string>
+
+    <!-- Units -->
+    <string name="unit_pyeong">pyeong</string>
+    <string name="unit_tatami">tatami</string>
+
+    <!-- Permissions & ARCore Errors -->
+    <string name="camera_permission_needed">AR 3D माप के लिए कैमरा अनुमति आवश्यक है।</string>
+    <string name="arcore_unsupported_title">ARCore समर्थित नहीं है</string>
+    <string name="arcore_unsupported_msg">यह डिवाइस Google Play Services for AR (ARCore) का समर्थन नहीं करता है। आप अभी भी डेमो नक्शे के साथ 2D/3D ब्लूप्रिंट व्यूअर देख सकते हैं।</string>
+    <string name="arcore_install_needed">Google Play Services for AR आवश्यक है।</string>
+    <string name="need_more_points">पहले कम से कम 3 फ़र्श बिंदु जोड़ें।</string>
+    <string name="point_low_conf_warning">सतह अभी लॉक नहीं हुई है। रेटिकल हरा या पीला होने तक फ़ोन को धीरे से घुमाएँ।</string>
+    <string name="accuracy_disclaimer_short">नोट: AR माप में लगभग 1–3% अंतर हो सकता है (कैलिब्रेशन से सुधारा जा सकता है)। प्रमाणित निर्माण कार्य के लिए नहीं।</string>
+
+    <!-- Cross Promo -->
+    <string name="cross_promo_title">Allpick के और मुफ़्त ऐप्स</string>
+    <string name="cross_promo_subtitle">सीधे Google Play से डाउनलोड करें</string>
+    <string name="cross_promo_cta">Google Play पर प्राप्त करें →</string>
+</resources>

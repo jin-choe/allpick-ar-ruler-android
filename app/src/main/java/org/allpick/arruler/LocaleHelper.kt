@@ -7,7 +7,7 @@ import androidx.core.os.LocaleListCompat
 import java.util.Locale
 
 /**
- * 4-language live in-app UI switcher (Korean, English, Simplified Chinese, Japanese)
+ * 5-language live in-app UI switcher (English, Korean, Simplified Chinese, Japanese, Hindi)
  * backed by AndroidX AppCompatDelegate.setApplicationLocales.
  */
 object LocaleHelper {
@@ -18,10 +18,11 @@ object LocaleHelper {
     )
 
     val SUPPORTED_LANGUAGES = listOf(
-        LangOption("ko", "KO", "한국어"),
         LangOption("en", "EN", "English"),
+        LangOption("ko", "KO", "한국어"),
         LangOption("zh", "中文", "中文 (简体)"),
-        LangOption("ja", "日本語", "日本語")
+        LangOption("ja", "日本語", "日本語"),
+        LangOption("hi", "हिन्दी", "हिन्दी")
     )
 
     fun currentLangTag(): String {
@@ -36,6 +37,7 @@ object LocaleHelper {
             lower.startsWith("ko") -> "ko"
             lower.startsWith("zh") -> "zh"
             lower.startsWith("ja") -> "ja"
+            lower.startsWith("hi") -> "hi"
             else -> "en"
         }
     }
@@ -47,7 +49,7 @@ object LocaleHelper {
 
     fun applyLanguage(tag: String) {
         val normalized = when (tag.lowercase(Locale.ROOT)) {
-            "ko", "en", "zh", "ja" -> tag.lowercase(Locale.ROOT)
+            "ko", "en", "zh", "ja", "hi" -> tag.lowercase(Locale.ROOT)
             else -> "en"
         }
         AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(normalized))

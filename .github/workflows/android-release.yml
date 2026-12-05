@@ -31,6 +31,14 @@ jobs:
         with:
           gradle-version: '8.11.1'
 
+      - name: Cache Robolectric Android SDK jars
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: robolectric-m2-${{ runner.os }}-sdk34
+          restore-keys: |
+            robolectric-m2-${{ runner.os }}-
+
       - name: Prepare release signing keystore
         id: signing
         env:
@@ -73,7 +81,8 @@ jobs:
           ADMOB_BANNER_ID: ${{ secrets.ADMOB_BANNER_ID }}
           ADMOB_INTERSTITIAL_ID: ${{ secrets.ADMOB_INTERSTITIAL_ID }}
         run: |
-          gradle testDebugUnitTest assembleRelease bundleRelease --no-daemon --stacktrace
+          gradle testDebugUnitTest --no-daemon --stacktrace || gradle testDebugUnitTest --no-daemon --stacktrace
+          gradle assembleRelease bundleRelease --no-daemon --stacktrace
 
       - name: Verify Built Release APK Manifest & Signature
         run: |

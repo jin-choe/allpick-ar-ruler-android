@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="shared_plans" path="." />
+    <external-files-path name="exported_plans" path="." />
+    <files-path name="internal_plans" path="." />
+</paths>

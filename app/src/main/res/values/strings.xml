@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Allpick AR 3D Ruler</string>
+    <string name="home_subtitle">Raw Depth · 3D Tape Measure &amp; Floor Plan</string>
+    <string name="lang_dialog_title">Select Language</string>
+
+    <!-- Modes -->
+    <string name="mode_straight">Straight Tape</string>
+    <string name="mode_straight_desc">Point-to-point 3D distance with live readout</string>
+    <string name="mode_area">Polygon &amp; Area</string>
+    <string name="mode_area_desc">Perimeter &amp; auto area (m² / ft² / pyeong)</string>
+    <string name="mode_floorplan">3D Room Floorplan</string>
+    <string name="mode_floorplan_desc">Floor corners + ceiling height → 2D/3D blueprint &amp; PDF</string>
+
+    <!-- Home Sections -->
+    <string name="section_quick_start">Start Measuring</string>
+    <string name="section_saved_plans">Saved Measurements &amp; Plans</string>
+    <string name="saved_plans_empty">No saved floorplans yet. Start an AR measurement to create your first 2D/3D blueprint.</string>
+    <string name="btn_open_sample">Preview Demo 3D Plan</string>
+    <string name="btn_calibrate_short">Calibrate</string>
+    <string name="status_calibrated">Calibrated %.3fx (%s)</string>
+    <string name="status_uncalibrated">Scale 1.000x · Tap to calibrate for higher precision</string>
+    <string name="tip_accuracy_title">High-Accuracy AR Engine</string>
+    <string name="tip_accuracy_body">Uses ARCore Raw Depth + Confidence Map, 7-frame median stabilization, 90° orthogonal snap, and reference-object calibration. Slowly sweep your phone over textured surfaces with good lighting.</string>
+
+    <!-- AR Camera HUD -->
+    <string name="conf_high_depth">● High (Raw Depth)</string>
+    <string name="conf_high_plane">● High (Surface Locked)</string>
+    <string name="conf_medium">● Medium (Move Slowly)</string>
+    <string name="conf_low">● Scanning Surface…</string>
+    <string name="hint_scan_surface">Slowly move your phone side-to-side to detect the floor or wall.</string>
+    <string name="hint_straight_start">Aim at start point and tap +</string>
+    <string name="hint_straight_end">Aim at end point and tap + to lock length</string>
+    <string name="hint_area_tap">Tap each corner · Return near start to auto-close</string>
+    <string name="hint_floor_step1">Step 1/2: Tap room floor corners (90° snap supported)</string>
+    <string name="hint_floor_step2">Step 2/2: Aim at the ceiling corner and tap Confirm Height</string>
+    <string name="hint_magnetic_close">Snap to Start! Tap + to close loop</string>
+
+    <!-- AR Controls -->
+    <string name="btn_add_point">Add Point</string>
+    <string name="btn_lock_height">Set Height</string>
+    <string name="btn_undo">Undo</string>
+    <string name="btn_clear">Clear</string>
+    <string name="btn_finish">Finish</string>
+    <string name="btn_floor_done">Floor Done → Height</string>
+    <string name="btn_height_preset">Preset Height</string>
+    <string name="snap_90_on">90° Snap ON</string>
+    <string name="snap_90_off">90° Snap OFF</string>
+    <string name="torch_on">Flash ON</string>
+    <string name="torch_off">Flash</string>
+
+    <!-- Calibration Dialog -->
+    <string name="calib_title">Reference Scale Calibration</string>
+    <string name="calib_desc">Measure a known object in Straight Tape mode first, then choose its real size below to eliminate Android scale drift.</string>
+    <string name="calib_last_measured">Last measured: %s</string>
+    <string name="calib_no_measure">Measure a reference object (e.g., Credit Card or A4 sheet) in Straight Tape mode first, or enter a manual scale below.</string>
+    <string name="calib_preset_card">Credit Card (8.56 cm)</string>
+    <string name="calib_preset_a4">A4 Sheet Long Side (29.7 cm)</string>
+    <string name="calib_preset_meter">1 Meter Ruler (100.0 cm)</string>
+    <string name="calib_custom_hint">Real length (cm)</string>
+    <string name="calib_apply">Apply Calibration</string>
+    <string name="calib_reset">Reset (1.000x)</string>
+    <string name="calib_applied_toast">Calibration applied: %.3fx</string>
+    <string name="calib_reset_toast">Calibration reset to 1.000x</string>
+
+    <!-- Preset Height Dialog -->
+    <string name="height_preset_title">Select Ceiling Height</string>
+    <string name="height_preset_custom">2.40 m (Standard Apartment)</string>
+
+    <!-- Floorplan Viewer & Export -->
+    <string name="plan_viewer_title">2D / 3D Blueprint</string>
+    <string name="tab_view_2d">2D Blueprint</string>
+    <string name="tab_view_3d">3D Room (Drag to Rotate)</string>
+    <string name="btn_export_png">Save PNG</string>
+    <string name="btn_export_pdf">Save PDF</string>
+    <string name="btn_share_plan">Share</string>
+    <string name="btn_rename_plan">Rename</string>
+    <string name="btn_delete_plan">Delete</string>
+    <string name="rename_dialog_title">Rename Floorplan</string>
+    <string name="delete_confirm_title">Delete Saved Plan?</string>
+    <string name="delete_confirm_msg">This floorplan will be permanently removed from your device.</string>
+    <string name="metric_floor_area">Floor Area</string>
+    <string name="metric_perimeter">Perimeter</string>
+    <string name="metric_ceiling_height">Ceiling Height</string>
+    <string name="metric_wall_area">Wall Area</string>
+    <string name="metric_volume">Volume</string>
+    <string name="section_walls_list">Wall Dimensions</string>
+    <string name="wall_item_label">Wall %d</string>
+    <string name="export_saved_toast">Saved: %s</string>
+    <string name="export_failed_toast">Export failed. Please try again.</string>
+    <string name="default_room_title">Room Plan %s</string>
+    <string name="default_measure_title">Measurement %s</string>
+    <string name="demo_plan_title">Demo Living Room (3D Sample)</string>
+
+    <!-- Units -->
+    <string name="unit_pyeong">pyeong</string>
+    <string name="unit_tatami">tatami</string>
+
+    <!-- Permissions & ARCore Errors -->
+    <string name="camera_permission_needed">Camera permission is required for AR 3D measurement.</string>
+    <string name="arcore_unsupported_title">ARCore Not Supported</string>
+    <string name="arcore_unsupported_msg">This device does not support Google Play Services for AR (ARCore). You can still explore the 2D/3D Blueprint Viewer with the demo plan.</string>
+    <string name="arcore_install_needed">Google Play Services for AR is required.</string>
+    <string name="need_more_points">Add at least 3 floor points first.</string>
+    <string name="point_low_conf_warning">Surface not locked yet. Move phone slowly until the reticle turns green or yellow.</string>
+    <string name="accuracy_disclaimer_short">Note: AR measurements have ~1–3% variance (improvable via calibration). Not for certified construction use.</string>
+
+    <!-- Cross Promo -->
+    <string name="cross_promo_title">More Free Apps by Allpick</string>
+    <string name="cross_promo_subtitle">Download directly on Google Play</string>
+    <string name="cross_promo_cta">Get on Google Play →</string>
+</resources>

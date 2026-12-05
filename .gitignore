@@ -1,0 +1,15 @@
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+*.jks
+*.keystore
+*.p12
+keystore-backup/
+release-assets/*.apk
+release-assets/*.aab
+release-assets/SHA256SUMS.txt
+.DS_Store
+Thumbs.db

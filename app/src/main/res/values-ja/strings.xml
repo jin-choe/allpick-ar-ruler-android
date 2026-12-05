@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Allpick AR 3D メジャー</string>
+    <string name="home_subtitle">Raw Depth 高精度 3D 採寸・間取り図</string>
+    <string name="lang_dialog_title">言語を選択 (Language)</string>
+
+    <!-- Modes -->
+    <string name="mode_straight">直線メジャー</string>
+    <string name="mode_straight_desc">2点間の 3D 空間距離をリアルタイム計測</string>
+    <string name="mode_area">多角形・面積</string>
+    <string name="mode_area_desc">外周と面積を自動計算 (m²・畳・坪・ft²)</string>
+    <string name="mode_floorplan">3D 部屋間取り図</string>
+    <string name="mode_floorplan_desc">床の角＋天井高 → 2D/3D 図面・PDF 出力</string>
+
+    <!-- Home Sections -->
+    <string name="section_quick_start">計測をはじめる</string>
+    <string name="section_saved_plans">保存済みの計測・間取り図</string>
+    <string name="saved_plans_empty">保存された間取り図はありません。AR 計測を開始して最初の 2D/3D 図面を作成しましょう。</string>
+    <string name="btn_open_sample">3D 間取りサンプルを見る</string>
+    <string name="btn_calibrate_short">基準キャリブレーション</string>
+    <string name="status_calibrated">補正済み %.3fx (%s)</string>
+    <string name="status_uncalibrated">倍率 1.000x · カード/A4 用紙で補正すると精度向上</string>
+    <string name="tip_accuracy_title">高精度ハイブリッド AR エンジン</string>
+    <string name="tip_accuracy_body">ARCore Raw Depth 深度信頼度マップ、7フレーム中央値手ブレ補正、90° 直角スナップ、基準物キャリブレーションを搭載。明るい場所で床や壁をゆっくりスキャンしてください。</string>
+
+    <!-- AR Camera HUD -->
+    <string name="conf_high_depth">● 高精度 (Raw Depth)</string>
+    <string name="conf_high_plane">● 高精度 (平面ロック)</string>
+    <string name="conf_medium">● 標準 (ゆっくり移動)</string>
+    <string name="conf_low">● 平面をスキャン中…</string>
+    <string name="hint_scan_surface">床や壁に向けてスマホをゆっくり左右に動かしてください。</string>
+    <string name="hint_straight_start">始点に照準を合わせて ＋ をタップ</string>
+    <string name="hint_straight_end">終点に照準を合わせて ＋ をタップで確定</string>
+    <string name="hint_area_tap">各角をタップ · 始点に近づくと自動で閉じます</string>
+    <string name="hint_floor_step1">ステップ 1/2：部屋の床の角を順番にタップ（90°スナップ対応）</string>
+    <string name="hint_floor_step2">ステップ 2/2：天井の角に照準を合わせて高さを確定</string>
+    <string name="hint_magnetic_close">始点にスナップ！＋ をタップして図形を閉じます</string>
+
+    <!-- AR Controls -->
+    <string name="btn_add_point">点を追加</string>
+    <string name="btn_lock_height">高さを確定</string>
+    <string name="btn_undo">戻す</string>
+    <string name="btn_clear">クリア</string>
+    <string name="btn_finish">完了</string>
+    <string name="btn_floor_done">床完了 → 天井高へ</string>
+    <string name="btn_height_preset">高さプリセット</string>
+    <string name="snap_90_on">90° スナップ ON</string>
+    <string name="snap_90_off">90° スナップ OFF</string>
+    <string name="torch_on">ライト ON</string>
+    <string name="torch_off">ライト</string>
+
+    <!-- Calibration Dialog -->
+    <string name="calib_title">基準物スケール補正</string>
+    <string name="calib_desc">先に直線メジャーで既知サイズの物体を測り、下の実寸を選ぶと端末固有の誤差を自動補正します。</string>
+    <string name="calib_last_measured">直前の計測値：%s</string>
+    <string name="calib_no_measure">先に直線メジャーで基準物（クレジットカードや A4 用紙）を測るか、下に実寸を入力してください。</string>
+    <string name="calib_preset_card">クレジットカード横幅 (8.56 cm)</string>
+    <string name="calib_preset_a4">A4 用紙の長辺 (29.7 cm)</string>
+    <string name="calib_preset_meter">1 メートル定規 (100.0 cm)</string>
+    <string name="calib_custom_hint">実寸 (cm)</string>
+    <string name="calib_apply">補正を適用</string>
+    <string name="calib_reset">リセット (1.000x)</string>
+    <string name="calib_applied_toast">補正を適用しました：%.3fx</string>
+    <string name="calib_reset_toast">倍率を 1.000x にリセットしました</string>
+
+    <!-- Preset Height Dialog -->
+    <string name="height_preset_title">天井高クイック選択</string>
+    <string name="height_preset_custom">2.40 m (一般的な住宅)</string>
+
+    <!-- Floorplan Viewer & Export -->
+    <string name="plan_viewer_title">2D / 3D 間取り図</string>
+    <string name="tab_view_2d">2D 建築図面</string>
+    <string name="tab_view_3d">3D 立体ビュー (ドラッグ回転)</string>
+    <string name="btn_export_png">PNG 保存</string>
+    <string name="btn_export_pdf">PDF 図面</string>
+    <string name="btn_share_plan">共有</string>
+    <string name="btn_rename_plan">名前変更</string>
+    <string name="btn_delete_plan">削除</string>
+    <string name="rename_dialog_title">間取り図の名前を変更</string>
+    <string name="delete_confirm_title">保存済みの図面を削除しますか？</string>
+    <string name="delete_confirm_msg">削除すると元に戻せません。</string>
+    <string name="metric_floor_area">床面積</string>
+    <string name="metric_perimeter">外周</string>
+    <string name="metric_ceiling_height">天井高</string>
+    <string name="metric_wall_area">壁面総面積</string>
+    <string name="metric_volume">空間体積</string>
+    <string name="section_walls_list">壁ごとの寸法</string>
+    <string name="wall_item_label">壁 %d</string>
+    <string name="export_saved_toast">保存しました：%s</string>
+    <string name="export_failed_toast">書き出しに失敗しました。再試行してください。</string>
+    <string name="default_room_title">間取り図 %s</string>
+    <string name="default_measure_title">計測記録 %s</string>
+    <string name="demo_plan_title">サンプルリビング (3D プレビュー)</string>
+
+    <!-- Units -->
+    <string name="unit_pyeong">坪</string>
+    <string name="unit_tatami">畳</string>
+
+    <!-- Permissions & ARCore Errors -->
+    <string name="camera_permission_needed">AR 3D 計測にはカメラ権限が必要です。</string>
+    <string name="arcore_unsupported_title">ARCore 非対応端末</string>
+    <string name="arcore_unsupported_msg">この端末は Google Play Services for AR (ARCore) に対応していません。サンプル 3D 間取り図ビューアはお試しいただけます。</string>
+    <string name="arcore_install_needed">Google Play Services for AR のインストールが必要です。</string>
+    <string name="need_more_points">まず床の角を 3 点以上タップしてください。</string>
+    <string name="point_low_conf_warning">平面がまだロックされていません。照準が緑または黄色になるまでゆっくり動かしてください。</string>
+    <string name="accuracy_disclaimer_short">注意：AR 計測には約 1〜3% の誤差が生じます（基準補正で改善可能）。公式施工計測には使用しないでください。</string>
+
+    <!-- Cross Promo -->
+    <string name="cross_promo_title">Allpick のその他の無料アプリ</string>
+    <string name="cross_promo_subtitle">Google Play からすぐダウンロード</string>
+    <string name="cross_promo_cta">Google Play で入手 →</string>
+</resources>

@@ -3,6 +3,10 @@ package org.allpick.arruler
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.view.View
+import androidx.core.graphics.Insets
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import org.allpick.arruler.engine.AreaUnit
 import org.allpick.arruler.engine.LengthUnit
 import org.allpick.arruler.engine.MeasureMode
@@ -136,5 +140,52 @@ class RuntimeAndLocaleTest {
         val parsed = AllpickCrossPromo.parseLiveApps(json, "org.allpick.arruler")
         assertEquals(1, parsed.size)
         assertEquals("org.allpick.pdfconverter", parsed.first().packageId)
+    }
+
+    @Test
+    fun edgeToEdgeInsets_padMainAndFloorPlanWithoutCompounding() {
+        val insets = WindowInsetsCompat.Builder()
+            .setInsets(WindowInsetsCompat.Type.systemBars(), Insets.of(0, 72, 0, 144))
+            .build()
+
+        val main = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        val mainRoot = main.findViewById<View>(R.id.mainRoot)
+        ViewCompat.dispatchApplyWindowInsets(mainRoot, insets)
+        ViewCompat.dispatchApplyWindowInsets(mainRoot, insets)
+        assertEquals(72, mainRoot.paddingTop)
+        assertEquals(144, mainRoot.paddingBottom)
+
+        val demo = SavedPlan(
+            id = "inset-test-room",
+            title = "Room",
+            mode = MeasureMode.FLOORPLAN,
+            createdAtMs = 1700000000000L,
+            points = listOf(Vec3(0f, 0f, 0f), Vec3(3f, 0f, 0f), Vec3(3f, 0f, 2f)),
+            closed = true,
+            ceilingHeightM = 2.4f,
+            scaleFactor = 1.0f
+        )
+        val fpIntent = Intent(RuntimeEnvironment.getApplication(), FloorPlanActivity::class.java).apply {
+            putExtra(FloorPlanActivity.EXTRA_PLAN_JSON, demo.toJson().toString())
+        }
+        val fp = Robolectric.buildActivity(FloorPlanActivity::class.java, fpIntent).setup().get()
+        val exportBar = fp.findViewById<View>(R.id.planExportBar)
+        val initialExportBottom = exportBar.paddingBottom
+        ViewCompat.dispatchApplyWindowInsets(exportBar, insets)
+        ViewCompat.dispatchApplyWindowInsets(exportBar, insets)
+        assertEquals(initialExportBottom + 144, exportBar.paddingBottom)
+
+        val arDock = View(main).apply { setPadding(14, 12, 14, 18) }
+        org.allpick.arruler.ui.SystemBarsHelper.applySystemBarPadding(
+            arDock,
+            applyLeft = true,
+            applyTop = false,
+            applyRight = true,
+            applyBottom = true
+        )
+        ViewCompat.dispatchApplyWindowInsets(arDock, insets)
+        ViewCompat.dispatchApplyWindowInsets(arDock, insets)
+        assertEquals(12, arDock.paddingTop)
+        assertEquals(18 + 144, arDock.paddingBottom)
     }
 }

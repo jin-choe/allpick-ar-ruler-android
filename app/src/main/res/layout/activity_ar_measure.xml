@@ -18,6 +18,7 @@
 
     <!-- Top Controls & Confidence Traffic Light -->
     <LinearLayout
+        android:id="@+id/arTopControls"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="top"
@@ -229,6 +230,7 @@
 
     <!-- Bottom Live Readout & Action Dock -->
     <LinearLayout
+        android:id="@+id/arBottomDock"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"

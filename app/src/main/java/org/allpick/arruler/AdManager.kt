@@ -3,7 +3,9 @@ package org.allpick.arruler
 import android.app.Activity
 import android.content.Context
 import android.os.Build
+import android.view.Gravity
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
@@ -28,7 +30,19 @@ object AdManager {
                 setAdSize(AdSize.BANNER)
             }
             container.removeAllViews()
-            container.addView(adView)
+            val lp = if (container is FrameLayout) {
+                FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    Gravity.CENTER_HORIZONTAL
+                )
+            } else {
+                ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                )
+            }
+            container.addView(adView, lp)
             adView.loadAd(AdRequest.Builder().build())
             adView
         } catch (_: Throwable) {

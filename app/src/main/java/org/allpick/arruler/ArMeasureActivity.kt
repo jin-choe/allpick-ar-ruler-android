@@ -46,6 +46,7 @@ import org.allpick.arruler.engine.Vec2
 import org.allpick.arruler.engine.Vec3
 import org.allpick.arruler.ui.ArHudOverlayView
 import org.allpick.arruler.ui.HudFrameState
+import org.allpick.arruler.ui.SystemBarsHelper
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -121,7 +122,22 @@ class ArMeasureActivity : AppCompatActivity(), GLSurfaceView.Renderer {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        SystemBarsHelper.configureDarkSystemBars(this)
         setContentView(R.layout.activity_ar_measure)
+        SystemBarsHelper.applySystemBarPadding(
+            findViewById(R.id.arTopControls),
+            applyLeft = true,
+            applyTop = true,
+            applyRight = true,
+            applyBottom = false
+        )
+        SystemBarsHelper.applySystemBarPadding(
+            findViewById(R.id.arBottomDock),
+            applyLeft = true,
+            applyTop = false,
+            applyRight = true,
+            applyBottom = true
+        )
 
         currentMode = MeasureMode.fromId(intent.getStringExtra(EXTRA_MODE))
         lengthUnit = RulerPrefs.getLengthUnit(this)

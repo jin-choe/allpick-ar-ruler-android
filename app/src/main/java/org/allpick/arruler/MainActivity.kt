@@ -24,6 +24,7 @@ import org.allpick.arruler.engine.MeasureMode
 import org.allpick.arruler.engine.MeasurementMath
 import org.allpick.arruler.engine.SavedPlan
 import org.allpick.arruler.engine.Vec3
+import org.allpick.arruler.ui.SystemBarsHelper
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -39,7 +40,15 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        SystemBarsHelper.configureDarkSystemBars(this)
         setContentView(R.layout.activity_main)
+        SystemBarsHelper.applySystemBarPadding(
+            findViewById(R.id.mainRoot),
+            applyLeft = true,
+            applyTop = true,
+            applyRight = true,
+            applyBottom = true
+        )
 
         btnLanguage = findViewById(R.id.btnLanguage)
         tvCalibrationStatus = findViewById(R.id.tvCalibrationStatus)

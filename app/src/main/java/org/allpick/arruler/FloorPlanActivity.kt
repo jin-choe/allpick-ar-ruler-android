@@ -22,6 +22,7 @@ import org.allpick.arruler.engine.MeasurementMath
 import org.allpick.arruler.engine.SavedPlan
 import org.allpick.arruler.export.PlanExporter
 import org.allpick.arruler.ui.FloorPlanPreviewView
+import org.allpick.arruler.ui.SystemBarsHelper
 import org.json.JSONObject
 import java.util.Locale
 
@@ -49,7 +50,22 @@ class FloorPlanActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        SystemBarsHelper.configureDarkSystemBars(this)
         setContentView(R.layout.activity_floor_plan)
+        SystemBarsHelper.applySystemBarPadding(
+            findViewById(R.id.floorPlanRoot),
+            applyLeft = true,
+            applyTop = true,
+            applyRight = true,
+            applyBottom = false
+        )
+        SystemBarsHelper.applySystemBarPadding(
+            findViewById(R.id.planExportBar),
+            applyLeft = false,
+            applyTop = false,
+            applyRight = false,
+            applyBottom = true
+        )
 
         val planId = intent.getStringExtra(EXTRA_PLAN_ID)
         val planJson = intent.getStringExtra(EXTRA_PLAN_JSON)

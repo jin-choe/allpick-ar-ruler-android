@@ -109,4 +109,31 @@
     <string name="cross_promo_title">Allpick के और मुफ़्त ऐप्स</string>
     <string name="cross_promo_subtitle">सीधे Google Play से डाउनलोड करें</string>
     <string name="cross_promo_cta">Google Play पर प्राप्त करें →</string>
+
+    <!-- Ad-Free Subscription Billing -->
+    <string name="btn_remove_ads">✨ विज्ञापन हटाएँ</string>
+    <string name="btn_remove_ads_active">✓ विज्ञापन-मुक्त सक्रिय</string>
+    <string name="ad_free_dialog_title">सभी विज्ञापन हटाएँ</string>
+    <string name="ad_free_dialog_subtitle">AR माप और फ़्लोर प्लान निर्यात के दौरान बैनर और इंटरस्टिशियल विज्ञापन छिपाएँ।</string>
+    <string name="ad_free_active_badge">✓ विज्ञापन-मुक्त सदस्यता सक्रिय</string>
+    <string name="ad_free_active_desc">इस डिवाइस पर अभी सभी विज्ञापन छिपे हुए हैं।</string>
+    <string name="ad_free_monthly_title">मासिक प्लान</string>
+    <string name="ad_free_monthly_desc">मासिक बिलिंग · कभी भी रद्द करें</string>
+    <string name="ad_free_price_monthly_fallback">₩5,000 / माह</string>
+    <string name="ad_free_yearly_title">वार्षिक प्लान</string>
+    <string name="ad_free_yearly_badge">50% छूट</string>
+    <string name="ad_free_yearly_desc">सर्वश्रेष्ठ मूल्य · मासिक से 50% बचत</string>
+    <string name="ad_free_price_yearly_fallback">₩30,000 / वर्ष</string>
+    <string name="ad_free_period_month">माह</string>
+    <string name="ad_free_period_year">वर्ष</string>
+    <string name="ad_free_manage_note">सदस्यता Google Play के माध्यम से स्वतः नवीनीकृत होती है। Play Store में कभी भी प्रबंधित या रद्द करें।</string>
+    <string name="ad_free_restore">खरीद पुनर्स्थापित करें</string>
+    <string name="ad_free_close">बंद करें</string>
+    <string name="billing_not_ready">Google Play बिलिंग अभी तैयार नहीं है। कृपया थोड़ी देर बाद पुनः प्रयास करें।</string>
+    <string name="billing_purchase_success">धन्यवाद! सभी विज्ञापन हटा दिए गए हैं।</string>
+    <string name="billing_purchase_pending">खरीद लंबित है। भुगतान पूर्ण होते ही विज्ञापन हटा दिए जाएँगे।</string>
+    <string name="billing_already_owned">आपके पास पहले से सक्रिय विज्ञापन-मुक्त सदस्यता है।</string>
+    <string name="billing_restore_found">विज्ञापन-मुक्त सदस्यता पुनर्स्थापित हो गई!</string>
+    <string name="billing_restore_empty">कोई सक्रिय विज्ञापन-मुक्त सदस्यता नहीं मिली।</string>
+    <string name="billing_error">बिलिंग विफल रही। कृपया बाद में पुनः प्रयास करें।</string>
 </resources>

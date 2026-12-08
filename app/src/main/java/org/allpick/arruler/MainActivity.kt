@@ -32,11 +32,19 @@ import java.util.Locale
 class MainActivity : AppCompatActivity() {
 
     private var bannerAdView: AdView? = null
+    private var returnedFromAr: Boolean = false
+    private lateinit var bannerAdContainer: FrameLayout
+    private lateinit var btnRemoveAds: TextView
     private lateinit var btnLanguage: TextView
     private lateinit var tvCalibrationStatus: TextView
     private lateinit var btnHomeUnit: TextView
     private lateinit var tvEmptyPlans: TextView
     private lateinit var savedPlansContainer: LinearLayout
+    private val adFreeListener: (Boolean) -> Unit = {
+        if (!isFinishing && !isDestroyed) {
+            updateAdFreeUi()
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -51,10 +59,19 @@ class MainActivity : AppCompatActivity() {
         )
 
         btnLanguage = findViewById(R.id.btnLanguage)
+        btnRemoveAds = findViewById(R.id.btnRemoveAds)
+        bannerAdContainer = findViewById(R.id.bannerAdContainer)
         tvCalibrationStatus = findViewById(R.id.tvCalibrationStatus)
         btnHomeUnit = findViewById(R.id.btnHomeUnit)
         tvEmptyPlans = findViewById(R.id.tvEmptyPlans)
         savedPlansContainer = findViewById(R.id.savedPlansContainer)
+
+        AdFreeBillingManager.init(this)
+        AdFreeBillingManager.addListener(adFreeListener)
+
+        btnRemoveAds.setOnClickListener {
+            AdFreeDialog.show(this)
+        }
 
         btnLanguage.setOnClickListener {
             LocaleHelper.showLanguagePickerDialog(this)
@@ -85,18 +102,22 @@ class MainActivity : AppCompatActivity() {
             openDemoFloorPlan()
         }
 
-        // Attach dynamic Allpick Cross-Promo & AdMob Banner
+        // Attach dynamic Allpick Cross-Promo & AdMob Banner (respecting Ad-Free status)
         AllpickCrossPromo.attach(this, findViewById(R.id.crossPromoContainer))
-        val bannerContainer = findViewById<FrameLayout>(R.id.bannerAdContainer)
-        bannerAdView = AdManager.attachBanner(this, bannerContainer)
-        AdManager.preloadInterstitial(this)
+        updateAdFreeUi()
     }
 
     override fun onResume() {
         super.onResume()
+        AdFreeBillingManager.refreshPurchases(this)
+        updateAdFreeUi()
         bannerAdView?.resume()
         refreshHeaderState()
         renderSavedPlans()
+        if (returnedFromAr) {
+            returnedFromAr = false
+            AdManager.maybeShowInterstitial(this) {}
+        }
     }
 
     override fun onPause() {
@@ -105,15 +126,41 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        AdFreeBillingManager.removeListener(adFreeListener)
         bannerAdView?.destroy()
+        bannerAdView = null
         super.onDestroy()
     }
 
-    private fun launchArMode(mode: MeasureMode) {
-        val intent = Intent(this, ArMeasureActivity::class.java).apply {
-            putExtra(ArMeasureActivity.EXTRA_MODE, mode.id)
+    private fun updateAdFreeUi() {
+        val adFree = AdFreeBillingManager.isAdFree(this)
+        if (adFree) {
+            btnRemoveAds.text = getString(R.string.btn_remove_ads_active)
+            btnRemoveAds.setTextColor(Color.parseColor("#34D399"))
+            bannerAdView?.destroy()
+            bannerAdView = null
+            bannerAdContainer.removeAllViews()
+            bannerAdContainer.visibility = View.GONE
+        } else {
+            btnRemoveAds.text = getString(R.string.btn_remove_ads)
+            btnRemoveAds.setTextColor(Color.parseColor("#FBBF24"))
+            bannerAdContainer.visibility = View.VISIBLE
+            if (bannerAdView == null) {
+                bannerAdView = AdManager.attachBanner(this, bannerAdContainer)
+            }
+            AdManager.preloadInterstitial(this)
         }
-        startActivity(intent)
+    }
+
+    private fun launchArMode(mode: MeasureMode) {
+        AdManager.showBeforeAction(this) {
+            if (isFinishing || isDestroyed) return@showBeforeAction
+            returnedFromAr = true
+            val intent = Intent(this, ArMeasureActivity::class.java).apply {
+                putExtra(ArMeasureActivity.EXTRA_MODE, mode.id)
+            }
+            startActivity(intent)
+        }
     }
 
     private fun openDemoFloorPlan() {

@@ -172,6 +172,7 @@ class ArMeasureActivity : AppCompatActivity(), GLSurfaceView.Renderer {
         setupListeners()
         refreshModeUI()
         refreshPrecisionChips()
+        AdManager.preloadInterstitial(this)
     }
 
     private fun setupListeners() {
@@ -405,11 +406,16 @@ class ArMeasureActivity : AppCompatActivity(), GLSurfaceView.Renderer {
             )
         }
         RulerPrefs.savePlan(this, snapshot)
-        val intent = Intent(this, FloorPlanActivity::class.java).apply {
-            putExtra(FloorPlanActivity.EXTRA_PLAN_ID, snapshot.id)
-            putExtra(FloorPlanActivity.EXTRA_START_3D, start3D)
+        val openFloorPlan = {
+            if (!isFinishing && !isDestroyed) {
+                val intent = Intent(this, FloorPlanActivity::class.java).apply {
+                    putExtra(FloorPlanActivity.EXTRA_PLAN_ID, snapshot.id)
+                    putExtra(FloorPlanActivity.EXTRA_START_3D, start3D)
+                }
+                startActivity(intent)
+            }
         }
-        startActivity(intent)
+        AdManager.maybeShowInterstitial(this, openFloorPlan)
     }
 
     private fun showCeilingPresetDialog() {

@@ -1,9 +1,11 @@
 package org.allpick.arruler
 
+import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.view.View
+import android.widget.TextView
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -42,6 +44,7 @@ class RuntimeAndLocaleTest {
         val ctx = RuntimeEnvironment.getApplication()
         assertEquals("Allpick AR 3D 줄자", ctx.getString(R.string.app_name))
         assertEquals("방 3D 평면도", ctx.getString(R.string.mode_floorplan))
+        assertEquals("✨ 광고 없애기", ctx.getString(R.string.btn_remove_ads))
     }
 
     @Test
@@ -50,6 +53,7 @@ class RuntimeAndLocaleTest {
         val ctx = RuntimeEnvironment.getApplication()
         assertEquals("Allpick AR 3D 卷尺", ctx.getString(R.string.app_name))
         assertEquals("3D 房间平面图", ctx.getString(R.string.mode_floorplan))
+        assertEquals("✨ 去除广告", ctx.getString(R.string.btn_remove_ads))
     }
 
     @Test
@@ -58,6 +62,7 @@ class RuntimeAndLocaleTest {
         val ctx = RuntimeEnvironment.getApplication()
         assertEquals("Allpick AR 3D メジャー", ctx.getString(R.string.app_name))
         assertEquals("3D 部屋間取り図", ctx.getString(R.string.mode_floorplan))
+        assertEquals("✨ 広告を非表示", ctx.getString(R.string.btn_remove_ads))
     }
 
     @Test
@@ -66,6 +71,7 @@ class RuntimeAndLocaleTest {
         val ctx = RuntimeEnvironment.getApplication()
         assertEquals("Allpick AR 3D मापक", ctx.getString(R.string.app_name))
         assertEquals("3D कमरे का नक्शा", ctx.getString(R.string.mode_floorplan))
+        assertEquals("✨ विज्ञापन हटाएँ", ctx.getString(R.string.btn_remove_ads))
     }
 
     @Test
@@ -195,5 +201,71 @@ class RuntimeAndLocaleTest {
         ViewCompat.dispatchApplyWindowInsets(arDock, insets)
         assertEquals(12, arDock.paddingTop)
         assertEquals(18 + 144, arDock.paddingBottom)
+    }
+
+    @Test
+    fun adFreeBillingManager_constantsAndPersistenceWork() {
+        assertEquals("allpick_ad_free", AdFreeBillingManager.PRODUCT_ID_AD_FREE)
+        assertEquals("monthly", AdFreeBillingManager.BASE_PLAN_MONTHLY)
+        assertEquals("yearly", AdFreeBillingManager.BASE_PLAN_YEARLY)
+
+        val ctx = RuntimeEnvironment.getApplication()
+        AdFreeBillingManager.setAdFree(ctx, false)
+        assertFalse(AdFreeBillingManager.isAdFree(ctx))
+
+        var listenerValue: Boolean? = null
+        val listener: (Boolean) -> Unit = { listenerValue = it }
+        AdFreeBillingManager.addListener(listener)
+        try {
+            AdFreeBillingManager.setAdFree(ctx, true)
+            assertTrue(AdFreeBillingManager.isAdFree(ctx))
+            assertEquals(true, listenerValue)
+
+            val persisted = ctx.getSharedPreferences("allpick_billing_prefs", Context.MODE_PRIVATE)
+                .getBoolean("is_ad_free", false)
+            assertTrue(persisted)
+
+            AdFreeBillingManager.setAdFree(ctx, false)
+            assertFalse(AdFreeBillingManager.isAdFree(ctx))
+            assertEquals(false, listenerValue)
+        } finally {
+            AdFreeBillingManager.removeListener(listener)
+            AdFreeBillingManager.setAdFree(ctx, false)
+        }
+    }
+
+    @Test
+    fun mainActivity_removeAdsButtonRendersCleanlyAndReactsToAdFreeToggle() {
+        val ctx = RuntimeEnvironment.getApplication()
+        AdFreeBillingManager.setAdFree(ctx, false)
+
+        val activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        val btnRemoveAds = activity.findViewById<TextView>(R.id.btnRemoveAds)
+        val bannerContainer = activity.findViewById<View>(R.id.bannerAdContainer)
+
+        assertNotNull(btnRemoveAds)
+        assertEquals(View.VISIBLE, btnRemoveAds.visibility)
+        assertEquals(activity.getString(R.string.btn_remove_ads), btnRemoveAds.text.toString())
+        assertEquals(View.VISIBLE, bannerContainer.visibility)
+
+        // Verify clean measurement at 1.3x font scale on a 360dp-wide screen
+        btnRemoveAds.textSize = 13.5f * 1.3f
+        val widthSpec = View.MeasureSpec.makeMeasureSpec(328, View.MeasureSpec.EXACTLY)
+        val heightSpec = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+        btnRemoveAds.measure(widthSpec, heightSpec)
+        assertTrue(btnRemoveAds.measuredWidth > 0)
+        assertTrue(btnRemoveAds.measuredHeight > 0)
+
+        try {
+            AdFreeBillingManager.setAdFree(activity, true)
+            assertEquals(activity.getString(R.string.btn_remove_ads_active), btnRemoveAds.text.toString())
+            assertEquals(View.GONE, bannerContainer.visibility)
+
+            var proceeded = false
+            AdManager.showBeforeAction(activity) { proceeded = true }
+            assertTrue(proceeded)
+        } finally {
+            AdFreeBillingManager.setAdFree(activity, false)
+        }
     }
 }

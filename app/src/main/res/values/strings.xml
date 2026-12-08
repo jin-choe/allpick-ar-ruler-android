@@ -109,4 +109,31 @@
     <string name="cross_promo_title">More Free Apps by Allpick</string>
     <string name="cross_promo_subtitle">Download directly on Google Play</string>
     <string name="cross_promo_cta">Get on Google Play →</string>
+
+    <!-- Ad-Free Subscription Billing -->
+    <string name="btn_remove_ads">✨ Remove Ads</string>
+    <string name="btn_remove_ads_active">✓ Ad-Free Active</string>
+    <string name="ad_free_dialog_title">Remove All Ads</string>
+    <string name="ad_free_dialog_subtitle">Hide banner and interstitial ads while measuring and exporting floor plans.</string>
+    <string name="ad_free_active_badge">✓ Ad-Free Subscription Active</string>
+    <string name="ad_free_active_desc">All ads are currently hidden on this device.</string>
+    <string name="ad_free_monthly_title">Monthly Plan</string>
+    <string name="ad_free_monthly_desc">Flexible monthly billing · Cancel anytime</string>
+    <string name="ad_free_price_monthly_fallback">₩5,000 / mo</string>
+    <string name="ad_free_yearly_title">Yearly Plan</string>
+    <string name="ad_free_yearly_badge">50% OFF</string>
+    <string name="ad_free_yearly_desc">Best value · Save 50% vs monthly</string>
+    <string name="ad_free_price_yearly_fallback">₩30,000 / yr</string>
+    <string name="ad_free_period_month">mo</string>
+    <string name="ad_free_period_year">yr</string>
+    <string name="ad_free_manage_note">Subscriptions auto-renew via Google Play. Manage or cancel anytime in Play Store.</string>
+    <string name="ad_free_restore">Restore Purchases</string>
+    <string name="ad_free_close">Close</string>
+    <string name="billing_not_ready">Google Play Billing is not ready yet. Please try again shortly.</string>
+    <string name="billing_purchase_success">Thank you! Ads have been removed.</string>
+    <string name="billing_purchase_pending">Purchase is pending. Ads will be removed once payment completes.</string>
+    <string name="billing_already_owned">You already have an active Ad-Free subscription.</string>
+    <string name="billing_restore_found">Ad-Free subscription restored!</string>
+    <string name="billing_restore_empty">No active Ad-Free subscription found.</string>
+    <string name="billing_error">Billing failed. Please try again later.</string>
 </resources>

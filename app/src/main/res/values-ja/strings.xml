@@ -109,4 +109,31 @@
     <string name="cross_promo_title">Allpick のその他の無料アプリ</string>
     <string name="cross_promo_subtitle">Google Play からすぐダウンロード</string>
     <string name="cross_promo_cta">Google Play で入手 →</string>
+
+    <!-- Ad-Free Subscription Billing -->
+    <string name="btn_remove_ads">✨ 広告を非表示</string>
+    <string name="btn_remove_ads_active">✓ 広告非表示が有効</string>
+    <string name="ad_free_dialog_title">すべての広告を非表示</string>
+    <string name="ad_free_dialog_subtitle">バナー・全画面広告なしで AR 計測と図面書き出しを快適に。</string>
+    <string name="ad_free_active_badge">✓ 広告非表示サブスクリプション有効</string>
+    <string name="ad_free_active_desc">現在この端末ではすべての広告が非表示になっています。</string>
+    <string name="ad_free_monthly_title">月額プラン</string>
+    <string name="ad_free_monthly_desc">毎月更新 · いつでも解約可能</string>
+    <string name="ad_free_price_monthly_fallback">₩5,000 / 月</string>
+    <string name="ad_free_yearly_title">年額プラン</string>
+    <string name="ad_free_yearly_badge">50% OFF</string>
+    <string name="ad_free_yearly_desc">最もお得 · 月額より 50% お得</string>
+    <string name="ad_free_price_yearly_fallback">₩30,000 / 年</string>
+    <string name="ad_free_period_month">月</string>
+    <string name="ad_free_period_year">年</string>
+    <string name="ad_free_manage_note">サブスクリプションは Google Play で自動更新され、Play ストアからいつでも管理・解約できます。</string>
+    <string name="ad_free_restore">購入を復元</string>
+    <string name="ad_free_close">閉じる</string>
+    <string name="billing_not_ready">Google Play の課金情報を読み込み中です。しばらくしてからお試しください。</string>
+    <string name="billing_purchase_success">ありがとうございます！広告が非表示になりました。</string>
+    <string name="billing_purchase_pending">お支払いが保留中です。完了次第、広告が非表示になります。</string>
+    <string name="billing_already_owned">すでに広告非表示サブスクリプションが有効です。</string>
+    <string name="billing_restore_found">広告非表示サブスクリプションを復元しました！</string>
+    <string name="billing_restore_empty">有効な広告非表示サブスクリプションが見つかりませんでした。</string>
+    <string name="billing_error">決済処理に失敗しました。しばらくしてからお試しください。</string>
 </resources>

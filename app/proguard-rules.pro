@@ -9,3 +9,4 @@
 -keepattributes *Annotation*
 -dontwarn com.google.ar.core.**
 -dontwarn com.google.android.gms.**
+-dontwarn com.android.billingclient.**

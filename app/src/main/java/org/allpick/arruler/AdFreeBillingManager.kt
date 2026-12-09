@@ -257,8 +257,9 @@ object AdFreeBillingManager {
 
         client.queryProductDetailsAsync(
             params,
-            ProductDetailsResponseListener { billingResult, productDetailsList ->
+            ProductDetailsResponseListener { billingResult, queryResult ->
                 if (billingResult.responseCode != BillingClient.BillingResponseCode.OK) return@ProductDetailsResponseListener
+                val productDetailsList = queryResult.productDetailsList
                 val details = productDetailsList.firstOrNull { it.productId == PRODUCT_ID_AD_FREE }
                     ?: return@ProductDetailsResponseListener
                 productDetails = details

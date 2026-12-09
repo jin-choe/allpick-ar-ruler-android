@@ -7,8 +7,9 @@ import androidx.core.os.LocaleListCompat
 import java.util.Locale
 
 /**
- * 5-language live in-app UI switcher (English, Korean, Simplified Chinese, Japanese, Hindi)
- * backed by AndroidX AppCompatDelegate.setApplicationLocales.
+ * 10-language live in-app UI switcher (English, Korean, Simplified Chinese, Japanese, Hindi,
+ * Russian, Spanish, Portuguese, Vietnamese, Thai) backed by AndroidX AppCompatDelegate.
+ * First launch automatically follows the device OS language (falling back to English).
  */
 object LocaleHelper {
     data class LangOption(
@@ -22,24 +23,38 @@ object LocaleHelper {
         LangOption("ko", "KO", "한국어"),
         LangOption("zh", "中文", "中文 (简体)"),
         LangOption("ja", "日本語", "日本語"),
-        LangOption("hi", "हिन्दी", "हिन्दी")
+        LangOption("hi", "हिन्दी", "हिन्दी"),
+        LangOption("ru", "RU", "Русский"),
+        LangOption("es", "ES", "Español"),
+        LangOption("pt", "PT", "Português"),
+        LangOption("vi", "VI", "Tiếng Việt"),
+        LangOption("th", "TH", "ไทย")
     )
+
+    fun normalizeTag(raw: String?): String {
+        val lower = raw?.trim()?.lowercase(Locale.ROOT).orEmpty()
+        return when {
+            lower.startsWith("ko") -> "ko"
+            lower.startsWith("zh") -> "zh"
+            lower.startsWith("ja") -> "ja"
+            lower.startsWith("hi") -> "hi"
+            lower.startsWith("ru") -> "ru"
+            lower.startsWith("es") -> "es"
+            lower.startsWith("pt") -> "pt"
+            lower.startsWith("vi") -> "vi"
+            lower.startsWith("th") -> "th"
+            else -> "en"
+        }
+    }
 
     fun currentLangTag(): String {
         val appLocales = AppCompatDelegate.getApplicationLocales()
         val raw = if (!appLocales.isEmpty) {
             appLocales.toLanguageTags()
         } else {
-            Locale.getDefault().language
+            Locale.getDefault().toLanguageTag().ifBlank { Locale.getDefault().language }
         }
-        val lower = raw.lowercase(Locale.ROOT)
-        return when {
-            lower.startsWith("ko") -> "ko"
-            lower.startsWith("zh") -> "zh"
-            lower.startsWith("ja") -> "ja"
-            lower.startsWith("hi") -> "hi"
-            else -> "en"
-        }
+        return normalizeTag(raw)
     }
 
     fun currentShortLabel(): String {
@@ -48,10 +63,7 @@ object LocaleHelper {
     }
 
     fun applyLanguage(tag: String) {
-        val normalized = when (tag.lowercase(Locale.ROOT)) {
-            "ko", "en", "zh", "ja", "hi" -> tag.lowercase(Locale.ROOT)
-            else -> "en"
-        }
+        val normalized = normalizeTag(tag)
         AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(normalized))
     }
 

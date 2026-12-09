@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Allpick AR 3D Рулетка</string>
+    <string name="home_subtitle">Raw Depth · 3D рулетка и план помещения</string>
+    <string name="lang_dialog_title">Выберите язык</string>
+
+    <!-- Modes -->
+    <string name="mode_straight">Линейная рулетка</string>
+    <string name="mode_straight_desc">3D-расстояние между точками в реальном времени</string>
+    <string name="mode_area">Многоугольник и площадь</string>
+    <string name="mode_area_desc">Периметр и авторасчёт площади (m² / ft² / pyeong)</string>
+    <string name="mode_floorplan">3D-план комнаты</string>
+    <string name="mode_floorplan_desc">Углы пола + высота потолка → 2D/3D чертёж и PDF</string>
+
+    <!-- Home Sections -->
+    <string name="section_quick_start">Начать измерение</string>
+    <string name="section_saved_plans">Сохранённые измерения и планы</string>
+    <string name="saved_plans_empty">Сохранённых планов пока нет. Начните AR-измерение, чтобы создать первый 2D/3D чертёж.</string>
+    <string name="btn_open_sample">Демо 3D-плана</string>
+    <string name="btn_calibrate_short">Калибровка</string>
+    <string name="status_calibrated">Калибровка %1$.3fx (%2$s)</string>
+    <string name="status_uncalibrated">Масштаб 1.000x · Нажмите для калибровки точности</string>
+    <string name="tip_accuracy_title">Высокоточный AR-движок</string>
+    <string name="tip_accuracy_body">Использует ARCore Raw Depth + карту достоверности, медианную стабилизацию по 7 кадрам, привязку 90° и калибровку по эталонному объекту. Медленно проведите телефоном над текстурированными поверхностями при хорошем освещении.</string>
+
+    <!-- AR Camera HUD -->
+    <string name="conf_high_depth">● Высокая (Raw Depth)</string>
+    <string name="conf_high_plane">● Высокая (поверхность)</string>
+    <string name="conf_medium">● Средняя (двигайте медленнее)</string>
+    <string name="conf_low">● Сканирование поверхности…</string>
+    <string name="hint_scan_surface">Медленно перемещайте телефон из стороны в сторону для распознавания пола или стены.</string>
+    <string name="hint_straight_start">Наведите на начальную точку и нажмите +</string>
+    <string name="hint_straight_end">Наведите на конечную точку и нажмите +, чтобы зафиксировать длину</string>
+    <string name="hint_area_tap">Отмечайте каждый угол · Вернитесь к началу для автозамыкания</string>
+    <string name="hint_floor_step1">Шаг 1/2: Отметьте углы пола комнаты (доступна привязка 90°)</string>
+    <string name="hint_floor_step2">Шаг 2/2: Наведите на угол потолка и нажмите «Задать высоту»</string>
+    <string name="hint_magnetic_close">Привязка к началу! Нажмите +, чтобы замкнуть контур</string>
+
+    <!-- AR Controls -->
+    <string name="btn_add_point">Добавить точку</string>
+    <string name="btn_lock_height">Задать высоту</string>
+    <string name="btn_undo">Отменить</string>
+    <string name="btn_clear">Очистить</string>
+    <string name="btn_finish">Готово</string>
+    <string name="btn_floor_done">Пол готов → Высота</string>
+    <string name="btn_height_preset">Выбрать высоту</string>
+    <string name="snap_90_on">Привязка 90° ВКЛ</string>
+    <string name="snap_90_off">Привязка 90° ВЫКЛ</string>
+    <string name="torch_on">Вспышка ВКЛ</string>
+    <string name="torch_off">Вспышка</string>
+
+    <!-- Calibration Dialog -->
+    <string name="calib_title">Калибровка масштаба по эталону</string>
+    <string name="calib_desc">Сначала измерьте объект известной длины в режиме «Линейная рулетка», затем выберите его реальный размер ниже, чтобы устранить дрейф масштаба Android.</string>
+    <string name="calib_last_measured">Последнее измерение: %s</string>
+    <string name="calib_no_measure">Сначала измерьте эталонный объект (например, банковскую карту или лист A4) в режиме «Линейная рулетка» либо введите длину вручную ниже.</string>
+    <string name="calib_preset_card">Банковская карта (8.56 см)</string>
+    <string name="calib_preset_a4">Длинная сторона листа A4 (29.7 см)</string>
+    <string name="calib_preset_meter">Линейка 1 метр (100.0 см)</string>
+    <string name="calib_custom_hint">Реальная длина (см)</string>
+    <string name="calib_apply">Применить калибровку</string>
+    <string name="calib_reset">Сбросить (1.000x)</string>
+    <string name="calib_applied_toast">Калибровка применена: %.3fx</string>
+    <string name="calib_reset_toast">Калибровка сброшена до 1.000x</string>
+
+    <!-- Preset Height Dialog -->
+    <string name="height_preset_title">Выберите высоту потолка</string>
+    <string name="height_preset_custom">2.40 м (стандартная квартира)</string>
+
+    <!-- Floorplan Viewer & Export -->
+    <string name="plan_viewer_title">2D / 3D чертёж</string>
+    <string name="tab_view_2d">2D чертёж</string>
+    <string name="tab_view_3d">3D комната (вращайте касанием)</string>
+    <string name="btn_export_png">Сохранить PNG</string>
+    <string name="btn_export_pdf">Сохранить PDF</string>
+    <string name="btn_share_plan">Поделиться</string>
+    <string name="btn_rename_plan">Переименовать</string>
+    <string name="btn_delete_plan">Удалить</string>
+    <string name="rename_dialog_title">Переименовать план</string>
+    <string name="delete_confirm_title">Удалить сохранённый план?</string>
+    <string name="delete_confirm_msg">Этот план помещения будет безвозвратно удалён с устройства.</string>
+    <string name="metric_floor_area">Площадь пола</string>
+    <string name="metric_perimeter">Периметр</string>
+    <string name="metric_ceiling_height">Высота потолка</string>
+    <string name="metric_wall_area">Площадь стен</string>
+    <string name="metric_volume">Объём</string>
+    <string name="section_walls_list">Размеры стен</string>
+    <string name="wall_item_label">Стена %d</string>
+    <string name="export_saved_toast">Сохранено: %s</string>
+    <string name="export_failed_toast">Ошибка экспорта. Попробуйте ещё раз.</string>
+    <string name="default_room_title">План комнаты %s</string>
+    <string name="default_measure_title">Измерение %s</string>
+    <string name="demo_plan_title">Демо-гостиная (3D образец)</string>
+
+    <!-- Units -->
+    <string name="unit_pyeong">пхён</string>
+    <string name="unit_tatami">татами</string>
+
+    <!-- Permissions & ARCore Errors -->
+    <string name="camera_permission_needed">Для 3D AR-измерений требуется доступ к камере.</string>
+    <string name="arcore_unsupported_title">ARCore не поддерживается</string>
+    <string name="arcore_unsupported_msg">Это устройство не поддерживает сервисы Google Play для AR (ARCore). Вы по-прежнему можете изучить просмотрщик 2D/3D чертежей на демо-плане.</string>
+    <string name="arcore_install_needed">Требуется установить сервисы Google Play для AR.</string>
+    <string name="need_more_points">Сначала добавьте не менее 3 точек пола.</string>
+    <string name="point_low_conf_warning">Поверхность ещё не зафиксирована. Медленно двигайте телефон, пока прицел не станет зелёным или жёлтым.</string>
+    <string name="accuracy_disclaimer_short">Примечание: погрешность AR-измерений составляет около 1–3% (уменьшается калибровкой). Не предназначено для сертифицированных строительных работ.</string>
+
+    <!-- Cross Promo -->
+    <string name="cross_promo_title">Другие бесплатные приложения Allpick</string>
+    <string name="cross_promo_subtitle">Скачивайте напрямую из Google Play</string>
+    <string name="cross_promo_cta">Открыть в Google Play →</string>
+
+    <!-- Ad-Free Subscription Billing -->
+    <string name="btn_remove_ads">✨ Убрать рекламу</string>
+    <string name="btn_remove_ads_active">✓ Без рекламы активно</string>
+    <string name="ad_free_dialog_title">Убрать всю рекламу</string>
+    <string name="ad_free_dialog_subtitle">Скройте баннеры и полноэкранную рекламу во время измерений и экспорта планов.</string>
+    <string name="ad_free_active_badge">✓ Подписка без рекламы активна</string>
+    <string name="ad_free_active_desc">Вся реклама сейчас скрыта на этом устройстве.</string>
+    <string name="ad_free_monthly_title">Месячный план</string>
+    <string name="ad_free_monthly_desc">Гибкая помесячная оплата · Отмена в любое время</string>
+    <string name="ad_free_price_monthly_fallback">₩5,000 / мес</string>
+    <string name="ad_free_yearly_title">Годовой план</string>
+    <string name="ad_free_yearly_badge">СКИДКА 50%</string>
+    <string name="ad_free_yearly_desc">Лучшая выгода · Экономия 50% по сравнению с помесячной</string>
+    <string name="ad_free_price_yearly_fallback">₩30,000 / год</string>
+    <string name="ad_free_period_month">мес</string>
+    <string name="ad_free_period_year">год</string>
+    <string name="ad_free_manage_note">Подписка автоматически продлевается через Google Play. Управлять или отменить можно в любое время в Play Маркете.</string>
+    <string name="ad_free_restore">Восстановить покупки</string>
+    <string name="ad_free_close">Закрыть</string>
+    <string name="billing_not_ready">Платёжная система Google Play ещё не готова. Повторите попытку чуть позже.</string>
+    <string name="billing_purchase_success">Спасибо! Вся реклама удалена.</string>
+    <string name="billing_purchase_pending">Покупка в обработке. Реклама исчезнет сразу после завершения оплаты.</string>
+    <string name="billing_already_owned">У вас уже активна подписка без рекламы.</string>
+    <string name="billing_restore_found">Подписка без рекламы восстановлена!</string>
+    <string name="billing_restore_empty">Активная подписка без рекламы не найдена.</string>
+    <string name="billing_error">Ошибка оплаты. Пожалуйста, попробуйте позже.</string>
+</resources>

@@ -75,6 +75,71 @@ class RuntimeAndLocaleTest {
     }
 
     @Test
+    @Config(sdk = [34], qualifiers = "ru")
+    fun mainActivity_loadsRussianStrings() {
+        val ctx = RuntimeEnvironment.getApplication()
+        assertEquals("Allpick AR 3D Рулетка", ctx.getString(R.string.app_name))
+        assertEquals("3D-план комнаты", ctx.getString(R.string.mode_floorplan))
+        assertEquals("✨ Убрать рекламу", ctx.getString(R.string.btn_remove_ads))
+    }
+
+    @Test
+    @Config(sdk = [34], qualifiers = "es")
+    fun mainActivity_loadsSpanishStrings() {
+        val ctx = RuntimeEnvironment.getApplication()
+        assertEquals("Allpick AR Regla 3D", ctx.getString(R.string.app_name))
+        assertEquals("Plano 3D de habitación", ctx.getString(R.string.mode_floorplan))
+        assertEquals("✨ Quitar anuncios", ctx.getString(R.string.btn_remove_ads))
+    }
+
+    @Test
+    @Config(sdk = [34], qualifiers = "pt")
+    fun mainActivity_loadsPortugueseStrings() {
+        val ctx = RuntimeEnvironment.getApplication()
+        assertEquals("Allpick AR Régua 3D", ctx.getString(R.string.app_name))
+        assertEquals("Planta 3D do cômodo", ctx.getString(R.string.mode_floorplan))
+        assertEquals("✨ Remover anúncios", ctx.getString(R.string.btn_remove_ads))
+    }
+
+    @Test
+    @Config(sdk = [34], qualifiers = "vi")
+    fun mainActivity_loadsVietnameseStrings() {
+        val ctx = RuntimeEnvironment.getApplication()
+        assertEquals("Allpick AR Thước 3D", ctx.getString(R.string.app_name))
+        assertEquals("Sơ đồ phòng 3D", ctx.getString(R.string.mode_floorplan))
+        assertEquals("✨ Gỡ quảng cáo", ctx.getString(R.string.btn_remove_ads))
+    }
+
+    @Test
+    @Config(sdk = [34], qualifiers = "th")
+    fun mainActivity_loadsThaiStrings() {
+        val ctx = RuntimeEnvironment.getApplication()
+        assertEquals("Allpick AR ไม้บรรทัด 3D", ctx.getString(R.string.app_name))
+        assertEquals("แปลนห้อง 3D", ctx.getString(R.string.mode_floorplan))
+        assertEquals("✨ ลบโฆษณา", ctx.getString(R.string.btn_remove_ads))
+    }
+
+    @Test
+    fun localeHelper_supportsAllTenLanguagesAndNormalizesTags() {
+        assertEquals(10, LocaleHelper.SUPPORTED_LANGUAGES.size)
+        assertEquals(
+            listOf("en", "ko", "zh", "ja", "hi", "ru", "es", "pt", "vi", "th"),
+            LocaleHelper.SUPPORTED_LANGUAGES.map { it.tag }
+        )
+        assertEquals("ru", LocaleHelper.normalizeTag("ru-RU"))
+        assertEquals("es", LocaleHelper.normalizeTag("es-MX"))
+        assertEquals("pt", LocaleHelper.normalizeTag("pt-BR"))
+        assertEquals("vi", LocaleHelper.normalizeTag("vi-VN"))
+        assertEquals("th", LocaleHelper.normalizeTag("th-TH"))
+        assertEquals("zh", LocaleHelper.normalizeTag("zh-Hans-CN"))
+        assertEquals("ko", LocaleHelper.normalizeTag("ko-KR"))
+        assertEquals("ja", LocaleHelper.normalizeTag("ja-JP"))
+        assertEquals("hi", LocaleHelper.normalizeTag("hi-IN"))
+        assertEquals("en", LocaleHelper.normalizeTag("fr-FR"))
+        assertEquals("en", LocaleHelper.normalizeTag(null))
+    }
+
+    @Test
     fun floorPlanActivity_rendersDemoAndExportsPngAndPdf() {
         val demo = SavedPlan(
             id = "test-room-1",

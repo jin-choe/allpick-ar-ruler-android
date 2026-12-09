@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Allpick AR Régua 3D</string>
+    <string name="home_subtitle">Raw Depth · Trena 3D e Planta Baixa</string>
+    <string name="lang_dialog_title">Selecionar idioma</string>
+
+    <!-- Modes -->
+    <string name="mode_straight">Trena linear</string>
+    <string name="mode_straight_desc">Distância 3D ponto a ponto em tempo real</string>
+    <string name="mode_area">Polígono e área</string>
+    <string name="mode_area_desc">Perímetro e área automática (m² / ft² / pyeong)</string>
+    <string name="mode_floorplan">Planta 3D do cômodo</string>
+    <string name="mode_floorplan_desc">Cantos do piso + altura do teto → planta 2D/3D e PDF</string>
+
+    <!-- Home Sections -->
+    <string name="section_quick_start">Iniciar medição</string>
+    <string name="section_saved_plans">Medições e plantas salvas</string>
+    <string name="saved_plans_empty">Nenhuma planta salva ainda. Inicie uma medição AR para criar sua primeira planta 2D/3D.</string>
+    <string name="btn_open_sample">Ver demo de planta 3D</string>
+    <string name="btn_calibrate_short">Calibrar</string>
+    <string name="status_calibrated">Calibrado %1$.3fx (%2$s)</string>
+    <string name="status_uncalibrated">Escala 1.000x · Toque para calibrar com mais precisão</string>
+    <string name="tip_accuracy_title">Motor AR de alta precisão</string>
+    <string name="tip_accuracy_body">Usa ARCore Raw Depth + mapa de confiança, estabilização mediana de 7 quadros, ajuste ortogonal de 90° e calibração por objeto de referência. Mova o celular lentamente sobre superfícies texturizadas com boa iluminação.</string>
+
+    <!-- AR Camera HUD -->
+    <string name="conf_high_depth">● Alta (Raw Depth)</string>
+    <string name="conf_high_plane">● Alta (Superfície travada)</string>
+    <string name="conf_medium">● Média (Mova devagar)</string>
+    <string name="conf_low">● Escaneando superfície…</string>
+    <string name="hint_scan_surface">Mova o celular lentamente de um lado para o outro para detectar o piso ou a parede.</string>
+    <string name="hint_straight_start">Aponte para o ponto inicial e toque em +</string>
+    <string name="hint_straight_end">Aponte para o ponto final e toque em + para travar o comprimento</string>
+    <string name="hint_area_tap">Toque em cada canto · Volte ao início para fechar automaticamente</string>
+    <string name="hint_floor_step1">Passo 1/2: Toque nos cantos do piso (ajuste 90° ativável)</string>
+    <string name="hint_floor_step2">Passo 2/2: Aponte para o canto do teto e toque em Definir altura</string>
+    <string name="hint_magnetic_close">Encaixado no início! Toque em + para fechar o contorno</string>
+
+    <!-- AR Controls -->
+    <string name="btn_add_point">Adicionar ponto</string>
+    <string name="btn_lock_height">Definir altura</string>
+    <string name="btn_undo">Desfazer</string>
+    <string name="btn_clear">Limpar</string>
+    <string name="btn_finish">Concluir</string>
+    <string name="btn_floor_done">Piso pronto → Altura</string>
+    <string name="btn_height_preset">Altura padrão</string>
+    <string name="snap_90_on">Ajuste 90° LIG</string>
+    <string name="snap_90_off">Ajuste 90° DESL</string>
+    <string name="torch_on">Flash LIG</string>
+    <string name="torch_off">Flash</string>
+
+    <!-- Calibration Dialog -->
+    <string name="calib_title">Calibração de escala de referência</string>
+    <string name="calib_desc">Meça primeiro um objeto conhecido no modo Trena linear e escolha abaixo o tamanho real para eliminar o desvio de escala do Android.</string>
+    <string name="calib_last_measured">Última medição: %s</string>
+    <string name="calib_no_measure">Meça primeiro um objeto de referência (ex.: cartão de crédito ou folha A4) no modo Trena linear ou informe o valor real abaixo.</string>
+    <string name="calib_preset_card">Cartão de crédito (8.56 cm)</string>
+    <string name="calib_preset_a4">Lado maior da folha A4 (29.7 cm)</string>
+    <string name="calib_preset_meter">Régua de 1 metro (100.0 cm)</string>
+    <string name="calib_custom_hint">Comprimento real (cm)</string>
+    <string name="calib_apply">Aplicar calibração</string>
+    <string name="calib_reset">Redefinir (1.000x)</string>
+    <string name="calib_applied_toast">Calibração aplicada: %.3fx</string>
+    <string name="calib_reset_toast">Calibração redefinida para 1.000x</string>
+
+    <!-- Preset Height Dialog -->
+    <string name="height_preset_title">Selecionar altura do teto</string>
+    <string name="height_preset_custom">2.40 m (Apartamento padrão)</string>
+
+    <!-- Floorplan Viewer & Export -->
+    <string name="plan_viewer_title">Planta 2D / 3D</string>
+    <string name="tab_view_2d">Planta 2D</string>
+    <string name="tab_view_3d">Ambiente 3D (Arraste para girar)</string>
+    <string name="btn_export_png">Salvar PNG</string>
+    <string name="btn_export_pdf">Salvar PDF</string>
+    <string name="btn_share_plan">Compartilhar</string>
+    <string name="btn_rename_plan">Renomear</string>
+    <string name="btn_delete_plan">Excluir</string>
+    <string name="rename_dialog_title">Renomear planta</string>
+    <string name="delete_confirm_title">Excluir planta salva?</string>
+    <string name="delete_confirm_msg">Esta planta será removida permanentemente do seu dispositivo.</string>
+    <string name="metric_floor_area">Área do piso</string>
+    <string name="metric_perimeter">Perímetro</string>
+    <string name="metric_ceiling_height">Altura do teto</string>
+    <string name="metric_wall_area">Área das paredes</string>
+    <string name="metric_volume">Volume</string>
+    <string name="section_walls_list">Dimensões das paredes</string>
+    <string name="wall_item_label">Parede %d</string>
+    <string name="export_saved_toast">Salvo: %s</string>
+    <string name="export_failed_toast">Falha ao exportar. Tente novamente.</string>
+    <string name="default_room_title">Planta do cômodo %s</string>
+    <string name="default_measure_title">Medição %s</string>
+    <string name="demo_plan_title">Sala demo (Amostra 3D)</string>
+
+    <!-- Units -->
+    <string name="unit_pyeong">pyeong</string>
+    <string name="unit_tatami">tatami</string>
+
+    <!-- Permissions & ARCore Errors -->
+    <string name="camera_permission_needed">A permissão de câmera é necessária para medições AR 3D.</string>
+    <string name="arcore_unsupported_title">ARCore não compatível</string>
+    <string name="arcore_unsupported_msg">Este dispositivo não é compatível com o Google Play Services para RA (ARCore). Você ainda pode explorar o visualizador 2D/3D usando a planta de demonstração.</string>
+    <string name="arcore_install_needed">É necessário instalar o Google Play Services para RA.</string>
+    <string name="need_more_points">Adicione pelo menos 3 pontos no piso primeiro.</string>
+    <string name="point_low_conf_warning">Superfície ainda não travada. Mova o celular devagar até a mira ficar verde ou amarela.</string>
+    <string name="accuracy_disclaimer_short">Nota: Medições AR têm variação de ~1–3% (melhorável com calibração). Não indicado para uso certificado em obras.</string>
+
+    <!-- Cross Promo -->
+    <string name="cross_promo_title">Mais apps gratuitos da Allpick</string>
+    <string name="cross_promo_subtitle">Baixe diretamente no Google Play</string>
+    <string name="cross_promo_cta">Baixar no Google Play →</string>
+
+    <!-- Ad-Free Subscription Billing -->
+    <string name="btn_remove_ads">✨ Remover anúncios</string>
+    <string name="btn_remove_ads_active">✓ Sem anúncios ativo</string>
+    <string name="ad_free_dialog_title">Remover todos os anúncios</string>
+    <string name="ad_free_dialog_subtitle">Oculte banners e anúncios intersticiais durante medições e exportação de plantas.</string>
+    <string name="ad_free_active_badge">✓ Assinatura sem anúncios ativa</string>
+    <string name="ad_free_active_desc">Todos os anúncios estão ocultos neste dispositivo.</string>
+    <string name="ad_free_monthly_title">Plano mensal</string>
+    <string name="ad_free_monthly_desc">Cobrança mensal flexível · Cancele quando quiser</string>
+    <string name="ad_free_price_monthly_fallback">₩5,000 / mês</string>
+    <string name="ad_free_yearly_title">Plano anual</string>
+    <string name="ad_free_yearly_badge">50% OFF</string>
+    <string name="ad_free_yearly_desc">Melhor custo-benefício · Economize 50% no plano anual</string>
+    <string name="ad_free_price_yearly_fallback">₩30,000 / ano</string>
+    <string name="ad_free_period_month">mês</string>
+    <string name="ad_free_period_year">ano</string>
+    <string name="ad_free_manage_note">As assinaturas renovam automaticamente pelo Google Play. Gerencie ou cancele a qualquer momento na Play Store.</string>
+    <string name="ad_free_restore">Restaurar compras</string>
+    <string name="ad_free_close">Fechar</string>
+    <string name="billing_not_ready">O faturamento do Google Play ainda não está pronto. Tente novamente em instantes.</string>
+    <string name="billing_purchase_success">Obrigado! Todos os anúncios foram removidos.</string>
+    <string name="billing_purchase_pending">Compra pendente. Os anúncios serão removidos assim que o pagamento for concluído.</string>
+    <string name="billing_already_owned">Você já possui uma assinatura sem anúncios ativa.</string>
+    <string name="billing_restore_found">Assinatura sem anúncios restaurada!</string>
+    <string name="billing_restore_empty">Nenhuma assinatura sem anúncios ativa encontrada.</string>
+    <string name="billing_error">Falha na cobrança. Tente novamente mais tarde.</string>
+</resources>

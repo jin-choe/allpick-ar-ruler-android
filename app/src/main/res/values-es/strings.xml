@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Allpick AR Regla 3D</string>
+    <string name="home_subtitle">Raw Depth · Cinta métrica 3D y planos</string>
+    <string name="lang_dialog_title">Seleccionar idioma</string>
+
+    <!-- Modes -->
+    <string name="mode_straight">Cinta lineal</string>
+    <string name="mode_straight_desc">Distancia 3D punto a punto con lectura en vivo</string>
+    <string name="mode_area">Polígono y área</string>
+    <string name="mode_area_desc">Perímetro y área automática (m² / ft² / pyeong)</string>
+    <string name="mode_floorplan">Plano 3D de habitación</string>
+    <string name="mode_floorplan_desc">Esquinas del suelo + altura del techo → plano 2D/3D y PDF</string>
+
+    <!-- Home Sections -->
+    <string name="section_quick_start">Comenzar medición</string>
+    <string name="section_saved_plans">Mediciones y planos guardados</string>
+    <string name="saved_plans_empty">Aún no hay planos guardados. Inicia una medición AR para crear tu primer plano 2D/3D.</string>
+    <string name="btn_open_sample">Ver demo de plano 3D</string>
+    <string name="btn_calibrate_short">Calibrar</string>
+    <string name="status_calibrated">Calibrado %1$.3fx (%2$s)</string>
+    <string name="status_uncalibrated">Escala 1.000x · Toca para calibrar y ganar precisión</string>
+    <string name="tip_accuracy_title">Motor AR de alta precisión</string>
+    <string name="tip_accuracy_body">Combina ARCore Raw Depth + mapa de confianza, estabilización por mediana de 7 fotogramas, ajuste ortogonal de 90° y calibración con objeto de referencia. Mueve el teléfono lentamente sobre superficies con textura y buena iluminación.</string>
+
+    <!-- AR Camera HUD -->
+    <string name="conf_high_depth">● Alta (Raw Depth)</string>
+    <string name="conf_high_plane">● Alta (Superficie fijada)</string>
+    <string name="conf_medium">● Media (Muévete despacio)</string>
+    <string name="conf_low">● Escaneando superficie…</string>
+    <string name="hint_scan_surface">Mueve el teléfono despacio de lado a lado para detectar el suelo o la pared.</string>
+    <string name="hint_straight_start">Apunta al punto inicial y toca +</string>
+    <string name="hint_straight_end">Apunta al punto final y toca + para fijar la longitud</string>
+    <string name="hint_area_tap">Toca cada esquina · Vuelve al inicio para cerrar automáticamente</string>
+    <string name="hint_floor_step1">Paso 1/2: Toca las esquinas del suelo (ajuste 90° compatible)</string>
+    <string name="hint_floor_step2">Paso 2/2: Apunta a la esquina del techo y toca Fijar altura</string>
+    <string name="hint_magnetic_close">¡Ajustado al inicio! Toca + para cerrar el perímetro</string>
+
+    <!-- AR Controls -->
+    <string name="btn_add_point">Añadir punto</string>
+    <string name="btn_lock_height">Fijar altura</string>
+    <string name="btn_undo">Deshacer</string>
+    <string name="btn_clear">Borrar</string>
+    <string name="btn_finish">Finalizar</string>
+    <string name="btn_floor_done">Suelo listo → Altura</string>
+    <string name="btn_height_preset">Altura predefinida</string>
+    <string name="snap_90_on">Ajuste 90° SÍ</string>
+    <string name="snap_90_off">Ajuste 90° NO</string>
+    <string name="torch_on">Flash SÍ</string>
+    <string name="torch_off">Flash</string>
+
+    <!-- Calibration Dialog -->
+    <string name="calib_title">Calibración de escala de referencia</string>
+    <string name="calib_desc">Primero mide un objeto de longitud conocida en modo Cinta lineal y luego elige su medida real abajo para eliminar la desviación de escala en Android.</string>
+    <string name="calib_last_measured">Última medición: %s</string>
+    <string name="calib_no_measure">Mide primero un objeto de referencia (p. ej., tarjeta bancaria o papel A4) en modo Cinta lineal, o introduce la longitud real abajo.</string>
+    <string name="calib_preset_card">Tarjeta de crédito (8.56 cm)</string>
+    <string name="calib_preset_a4">Lado largo de hoja A4 (29.7 cm)</string>
+    <string name="calib_preset_meter">Regla de 1 metro (100.0 cm)</string>
+    <string name="calib_custom_hint">Longitud real (cm)</string>
+    <string name="calib_apply">Aplicar calibración</string>
+    <string name="calib_reset">Restablecer (1.000x)</string>
+    <string name="calib_applied_toast">Calibración aplicada: %.3fx</string>
+    <string name="calib_reset_toast">Calibración restablecida a 1.000x</string>
+
+    <!-- Preset Height Dialog -->
+    <string name="height_preset_title">Seleccionar altura del techo</string>
+    <string name="height_preset_custom">2.40 m (Apartamento estándar)</string>
+
+    <!-- Floorplan Viewer & Export -->
+    <string name="plan_viewer_title">Plano 2D / 3D</string>
+    <string name="tab_view_2d">Plano 2D</string>
+    <string name="tab_view_3d">Vista 3D (Arrastra para girar)</string>
+    <string name="btn_export_png">Guardar PNG</string>
+    <string name="btn_export_pdf">Guardar PDF</string>
+    <string name="btn_share_plan">Compartir</string>
+    <string name="btn_rename_plan">Renombrar</string>
+    <string name="btn_delete_plan">Eliminar</string>
+    <string name="rename_dialog_title">Renombrar plano</string>
+    <string name="delete_confirm_title">¿Eliminar plano guardado?</string>
+    <string name="delete_confirm_msg">Este plano se eliminará permanentemente de tu dispositivo.</string>
+    <string name="metric_floor_area">Área del suelo</string>
+    <string name="metric_perimeter">Perímetro</string>
+    <string name="metric_ceiling_height">Altura del techo</string>
+    <string name="metric_wall_area">Área de paredes</string>
+    <string name="metric_volume">Volumen</string>
+    <string name="section_walls_list">Dimensiones de paredes</string>
+    <string name="wall_item_label">Pared %d</string>
+    <string name="export_saved_toast">Guardado: %s</string>
+    <string name="export_failed_toast">Error al exportar. Inténtalo de nuevo.</string>
+    <string name="default_room_title">Plano de habitación %s</string>
+    <string name="default_measure_title">Medición %s</string>
+    <string name="demo_plan_title">Salón demo (Muestra 3D)</string>
+
+    <!-- Units -->
+    <string name="unit_pyeong">pyeong</string>
+    <string name="unit_tatami">tatami</string>
+
+    <!-- Permissions & ARCore Errors -->
+    <string name="camera_permission_needed">Se requiere permiso de cámara para la medición AR 3D.</string>
+    <string name="arcore_unsupported_title">ARCore no compatible</string>
+    <string name="arcore_unsupported_msg">Este dispositivo no es compatible con Servicios de Google Play para RA (ARCore). Aún puedes explorar el visor de planos 2D/3D con el plano de demostración.</string>
+    <string name="arcore_install_needed">Se requiere instalar Servicios de Google Play para RA.</string>
+    <string name="need_more_points">Añade al menos 3 puntos del suelo primero.</string>
+    <string name="point_low_conf_warning">Superficie aún no fijada. Mueve el teléfono despacio hasta que la retícula se ponga verde o amarilla.</string>
+    <string name="accuracy_disclaimer_short">Nota: Las mediciones AR tienen ~1–3% de variación (mejorable con calibración). No apto para construcción certificada.</string>
+
+    <!-- Cross Promo -->
+    <string name="cross_promo_title">Más apps gratuitas de Allpick</string>
+    <string name="cross_promo_subtitle">Descarga directamente en Google Play</string>
+    <string name="cross_promo_cta">Obtener en Google Play →</string>
+
+    <!-- Ad-Free Subscription Billing -->
+    <string name="btn_remove_ads">✨ Quitar anuncios</string>
+    <string name="btn_remove_ads_active">✓ Sin anuncios activo</string>
+    <string name="ad_free_dialog_title">Quitar todos los anuncios</string>
+    <string name="ad_free_dialog_subtitle">Oculta los banners y anuncios intersticiales mientras mides y exportas planos.</string>
+    <string name="ad_free_active_badge">✓ Suscripción sin anuncios activa</string>
+    <string name="ad_free_active_desc">Todos los anuncios están ocultos actualmente en este dispositivo.</string>
+    <string name="ad_free_monthly_title">Plan mensual</string>
+    <string name="ad_free_monthly_desc">Facturación mensual flexible · Cancela cuando quieras</string>
+    <string name="ad_free_price_monthly_fallback">₩5,000 / mes</string>
+    <string name="ad_free_yearly_title">Plan anual</string>
+    <string name="ad_free_yearly_badge">50% DTO.</string>
+    <string name="ad_free_yearly_desc">Mejor valor · Ahorra un 50% frente al plan mensual</string>
+    <string name="ad_free_price_yearly_fallback">₩30,000 / año</string>
+    <string name="ad_free_period_month">mes</string>
+    <string name="ad_free_period_year">año</string>
+    <string name="ad_free_manage_note">Las suscripciones se renuevan automáticamente mediante Google Play. Gestiona o cancela en cualquier momento en Play Store.</string>
+    <string name="ad_free_restore">Restaurar compras</string>
+    <string name="ad_free_close">Cerrar</string>
+    <string name="billing_not_ready">La facturación de Google Play aún no está lista. Inténtalo en unos instantes.</string>
+    <string name="billing_purchase_success">¡Gracias! Se han eliminado todos los anuncios.</string>
+    <string name="billing_purchase_pending">Compra pendiente. Los anuncios se eliminarán al completarse el pago.</string>
+    <string name="billing_already_owned">Ya tienes una suscripción sin anuncios activa.</string>
+    <string name="billing_restore_found">¡Suscripción sin anuncios restaurada!</string>
+    <string name="billing_restore_empty">No se encontró ninguna suscripción sin anuncios activa.</string>
+    <string name="billing_error">Error en la facturación. Inténtalo de nuevo más tarde.</string>
+</resources>

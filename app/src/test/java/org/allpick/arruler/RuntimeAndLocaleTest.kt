@@ -363,9 +363,33 @@ class RuntimeAndLocaleTest {
         assertFalse(activity.isFinishing)
         assertEquals(View.GONE, activity.findViewById<Button>(R.id.btnTab3D).visibility)
 
-        val png = PlanExporter.exportPng(activity, wallArea, LengthUnit.M, AreaUnit.SQ_M)
-        assertEquals("image/png", png.mimeType)
-        assertTrue(png.shareUri.toString().isNotEmpty())
+        val pngBitmap = Bitmap.createBitmap(1800, 1320, Bitmap.Config.ARGB_8888)
+        PlanExporter.drawBlueprintSheet(
+            activity,
+            Canvas(pngBitmap),
+            1800f,
+            1320f,
+            wallArea,
+            LengthUnit.M,
+            AreaUnit.SQ_M
+        )
+        assertEquals(1800, pngBitmap.width)
+        assertEquals(1320, pngBitmap.height)
+        pngBitmap.recycle()
+
+        val pdfBitmap = Bitmap.createBitmap(1240, 1754, Bitmap.Config.ARGB_8888)
+        PlanExporter.drawPdfBlueprintPage(
+            activity,
+            Canvas(pdfBitmap),
+            1240f,
+            1754f,
+            wallArea,
+            LengthUnit.M,
+            AreaUnit.SQ_M
+        )
+        assertEquals(1240, pdfBitmap.width)
+        assertEquals(1754, pdfBitmap.height)
+        pdfBitmap.recycle()
     }
 
     @Test

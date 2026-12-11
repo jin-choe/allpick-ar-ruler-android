@@ -108,7 +108,7 @@ object PlanExporter {
         return ExportResult(shareUri, savedPath, "application/pdf")
     }
 
-    private fun drawBlueprintSheet(
+    internal fun drawBlueprintSheet(
         context: Context,
         canvas: Canvas,
         w: Float,

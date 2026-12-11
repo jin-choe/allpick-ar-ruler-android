@@ -33,8 +33,9 @@
     <string name="hint_straight_end">끝 지점에 조준 후 + 버튼을 눌러 길이를 확정하세요</string>
     <string name="hint_area_tap">각 모서리를 찍으세요 · 시작점 근처에서 자동 닫힘</string>
     <string name="hint_floor_step1">1/2단계: 방 바닥 모서리를 차례로 찍으세요 (90° 스냅 지원)</string>
-    <string name="hint_floor_step2">2/2단계: 천장 모서리를 조준하고 높이 확정을 누르세요</string>
+    <string name="hint_floor_step2">2/2단계: 모서리 위 천장을 조준하고 ✓ 버튼(또는 높이 프리셋)을 누르세요</string>
     <string name="hint_magnetic_close">시작점 스냅! + 버튼을 눌러 도형을 닫으세요</string>
+    <string name="hint_area_closed">도형 완성! ✓ 또는 완료 버튼을 눌러 저장·도면을 확인하세요</string>
 
     <!-- AR Controls -->
     <string name="btn_add_point">점 찍기</string>

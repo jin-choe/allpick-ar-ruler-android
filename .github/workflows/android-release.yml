@@ -129,14 +129,14 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          name: Allpick AR 3D Ruler ${{ github.ref_name }} (Raw Depth · 3D Floorplan · KO/EN/ZH/JA)
+          name: Allpick AR 3D Ruler ${{ github.ref_name }} (Raw Depth · 3D Floorplan · 10 Languages)
           body: |
             ## Allpick AR 3D Ruler ${{ github.ref_name }}
 
             - **ARCore 1.57.0 Hybrid Engine**: Plane Hit-Test + Raw Depth API & Confidence Map + 7-frame median stabilization
-            - **Precision Tools**: 90° orthogonal snap, magnetic loop close, credit card / A4 reference calibration
+            - **Precision Polygon & 3D Room Fixes**: Near-plane 3D HUD clipping, arbitrary 3D plane area (floors, walls & slopes), vertical-axis ray ceiling height tracking (works on featureless ceilings), locked floor-plane ray projection, adaptive magnetic loop close & streamlined completion UX
             - **3 Modes**: Straight Tape · Polygon & Area (`m²`/`평`/`ft²`/`畳`) · 3D Room Floorplan (interactive 2D/3D + PNG/PDF export)
-            - **4-Language Live UI**: 한국어 · English · 中文 (简体) · 日本語
+            - **10-Language Live UI**: EN · KO · ZH · JA · HI · RU · ES · PT · VI · TH
           files: |
             release-assets/AllpickArRuler-*.apk
             release-assets/AllpickArRuler-*.aab

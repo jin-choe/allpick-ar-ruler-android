@@ -33,8 +33,9 @@
     <string name="hint_straight_end">Aponte para o ponto final e toque em + para travar o comprimento</string>
     <string name="hint_area_tap">Toque em cada canto · Volte ao início para fechar automaticamente</string>
     <string name="hint_floor_step1">Passo 1/2: Toque nos cantos do piso (ajuste 90° ativável)</string>
-    <string name="hint_floor_step2">Passo 2/2: Aponte para o canto do teto e toque em Definir altura</string>
+    <string name="hint_floor_step2">Passo 2/2: Aponte para cima no canto do teto e toque em ✓ (ou predefinição)</string>
     <string name="hint_magnetic_close">Encaixado no início! Toque em + para fechar o contorno</string>
+    <string name="hint_area_closed">Polígono fechado! Toque em ✓ ou Concluir para salvar e visualizar</string>
 
     <!-- AR Controls -->
     <string name="btn_add_point">Adicionar ponto</string>

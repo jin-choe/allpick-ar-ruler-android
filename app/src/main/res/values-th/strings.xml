@@ -33,8 +33,9 @@
     <string name="hint_straight_end">เล็งไปที่จุดสิ้นสุดแล้วแตะ + เพื่อล็อกความยาว</string>
     <string name="hint_area_tap">แตะแต่ละมุม · กลับมาใกล้จุดเริ่มต้นเพื่อปิดรูปอัตโนมัติ</string>
     <string name="hint_floor_step1">ขั้นที่ 1/2: แตะมุมพื้นห้องทีละมุม (รองรับการล็อกมุม 90°)</string>
-    <string name="hint_floor_step2">ขั้นที่ 2/2: เล็งไปที่มุมเพดานแล้วแตะ ตั้งความสูง</string>
+    <string name="hint_floor_step2">ขั้นที่ 2/2: เล็งขึ้นไปที่มุมเพดานแล้วแตะ ✓ (หรือค่าความสูงมาตรฐาน)</string>
     <string name="hint_magnetic_close">ดูดติดจุดเริ่มต้นแล้ว! แตะ + เพื่อปิดเส้นรอบรูป</string>
+    <string name="hint_area_closed">ปิดรูปหลายเหลี่ยมแล้ว! แตะ ✓ หรือเสร็จสิ้นเพื่อบันทึกและดูแบบ</string>
 
     <!-- AR Controls -->
     <string name="btn_add_point">เพิ่มจุด</string>

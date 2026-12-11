@@ -5,16 +5,20 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.view.View
+import android.widget.Button
 import android.widget.TextView
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import org.allpick.arruler.engine.AreaUnit
+import org.allpick.arruler.engine.ConfidenceLevel
 import org.allpick.arruler.engine.LengthUnit
 import org.allpick.arruler.engine.MeasureMode
 import org.allpick.arruler.engine.SavedPlan
 import org.allpick.arruler.engine.Vec3
 import org.allpick.arruler.export.PlanExporter
+import org.allpick.arruler.ui.ArHudOverlayView
+import org.allpick.arruler.ui.HudFrameState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -332,5 +336,120 @@ class RuntimeAndLocaleTest {
         } finally {
             AdFreeBillingManager.setAdFree(activity, false)
         }
+    }
+
+    @Test
+    fun floorPlanActivity_hides3DTabForVerticalWallAreaPlanAndExportsCleanly() {
+        val wallArea = SavedPlan(
+            id = "wall-area-1",
+            title = "Window Wall",
+            mode = MeasureMode.AREA,
+            createdAtMs = 1700000000000L,
+            points = listOf(
+                Vec3(0f, 0f, 0f),
+                Vec3(2.0f, 0f, 0f),
+                Vec3(2.0f, 1.5f, 0f),
+                Vec3(0f, 1.5f, 0f)
+            ),
+            closed = true,
+            ceilingHeightM = 0f,
+            scaleFactor = 1.0f
+        )
+        val intent = Intent(RuntimeEnvironment.getApplication(), FloorPlanActivity::class.java).apply {
+            putExtra(FloorPlanActivity.EXTRA_PLAN_JSON, wallArea.toJson().toString())
+            putExtra(FloorPlanActivity.EXTRA_START_3D, true)
+        }
+        val activity = Robolectric.buildActivity(FloorPlanActivity::class.java, intent).setup().get()
+        assertFalse(activity.isFinishing)
+        assertEquals(View.GONE, activity.findViewById<Button>(R.id.btnTab3D).visibility)
+
+        val png = PlanExporter.exportPng(activity, wallArea, LengthUnit.M, AreaUnit.SQ_M)
+        assertEquals("image/png", png.mimeType)
+        assertTrue(png.shareUri.toString().isNotEmpty())
+    }
+
+    @Test
+    fun arHudOverlay_clipsSegmentsAndPolygonsBehindCameraCleanly() {
+        val ctx = RuntimeEnvironment.getApplication()
+        val hud = ArHudOverlayView(ctx)
+        hud.measure(
+            View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY)
+        )
+        hud.layout(0, 0, 1080, 1920)
+
+        // Pure Kotlin OpenGL column-major VP matrix: camera at (1.5, 1.4, 1.5) looking toward -Z
+        // (corners at z = 3.0 are behind the camera, exercising near-plane clipping in Robolectric).
+        val vp = buildTestPerspectiveVpMatrix(
+            eyeX = 1.5f,
+            eyeY = 1.4f,
+            eyeZ = 1.5f,
+            aspect = 1080f / 1920f,
+            fovYDeg = 60f,
+            near = 0.05f,
+            far = 50f
+        )
+
+        val roomPts = listOf(
+            Vec3(0f, 0f, 0f),
+            Vec3(3f, 0f, 0f),
+            Vec3(3f, 0f, 3f),
+            Vec3(0f, 0f, 3f)
+        )
+        hud.updateFrameState(
+            HudFrameState(
+                vpMatrix = vp,
+                mode = MeasureMode.FLOORPLAN,
+                points = roomPts,
+                closed = true,
+                liveAimPoint = Vec3(0f, 2.5f, 0f),
+                confidence = ConfidenceLevel.HIGH,
+                stabilityScore = 0.9f,
+                canMagneticClose = false,
+                measuringCeiling = true,
+                ceilingAnchorBase = Vec3(0f, 0f, 0f),
+                ceilingHeightMeters = 2.5f,
+                lengthUnit = LengthUnit.M,
+                scaleFactor = 1.0f
+            )
+        )
+        val bmp = Bitmap.createBitmap(1080, 1920, Bitmap.Config.ARGB_8888)
+        hud.draw(Canvas(bmp))
+        bmp.recycle()
+    }
+
+    private fun buildTestPerspectiveVpMatrix(
+        eyeX: Float,
+        eyeY: Float,
+        eyeZ: Float,
+        aspect: Float,
+        fovYDeg: Float,
+        near: Float,
+        far: Float
+    ): FloatArray {
+        val f = (1.0 / kotlin.math.tan(Math.toRadians(fovYDeg.toDouble()) * 0.5)).toFloat()
+        val p = floatArrayOf(
+            f / aspect, 0f, 0f, 0f,
+            0f, f, 0f, 0f,
+            0f, 0f, (far + near) / (near - far), -1f,
+            0f, 0f, (2f * far * near) / (near - far), 0f
+        )
+        val v = floatArrayOf(
+            1f, 0f, 0f, 0f,
+            0f, 1f, 0f, 0f,
+            0f, 0f, 1f, 0f,
+            -eyeX, -eyeY, -eyeZ, 1f
+        )
+        val out = FloatArray(16)
+        for (col in 0 until 4) {
+            for (row in 0 until 4) {
+                var sum = 0f
+                for (k in 0 until 4) {
+                    sum += p[k * 4 + row] * v[col * 4 + k]
+                }
+                out[col * 4 + row] = sum
+            }
+        }
+        return out
     }
 }

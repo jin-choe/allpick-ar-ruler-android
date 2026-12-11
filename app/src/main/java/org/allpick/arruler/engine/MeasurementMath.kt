@@ -17,9 +17,26 @@ data class Vec3(val x: Float, val y: Float, val z: Float) {
     operator fun minus(o: Vec3) = Vec3(x - o.x, y - o.y, z - o.z)
     operator fun times(s: Float) = Vec3(x * s, y * s, z * s)
     fun length(): Float = sqrt(x * x + y * y + z * z)
+    fun dot(o: Vec3): Float = x * o.x + y * o.y + z * o.z
+    fun cross(o: Vec3): Vec3 = Vec3(
+        y * o.z - z * o.y,
+        z * o.x - x * o.z,
+        x * o.y - y * o.x
+    )
+    fun normalized(): Vec3 {
+        val len = length()
+        return if (len > 1e-6f) Vec3(x / len, y / len, z / len) else Vec3(0f, 0f, 0f)
+    }
 }
 
 data class Vec2(val x: Float, val y: Float)
+
+data class CeilingRayEstimate(
+    val anchorBase: Vec3,
+    val topPoint: Vec3,
+    val heightMeters: Float,
+    val alignmentCos: Float
+)
 
 enum class LengthUnit(val code: String) {
     CM("cm"),
@@ -238,15 +255,108 @@ object MeasurementMath {
         return hypot((b.x - a.x).toDouble(), (b.z - a.z).toDouble()).toFloat() * scaleFactor
     }
 
+    fun medianY(points: List<Vec3>): Float {
+        if (points.isEmpty()) return 0f
+        val sortedY = points.map { it.y }.sorted()
+        val mid = sortedY.size / 2
+        return if (sortedY.size % 2 == 1) sortedY[mid] else (sortedY[mid - 1] + sortedY[mid]) * 0.5f
+    }
+
     /**
      * Projects all floor vertices onto a single unified median Y floor plane so
      * slight vertical AR drift never distorts room floorplan geometry.
      */
     fun projectToFloorPlane(points: List<Vec3>): List<Vec3> {
         if (points.isEmpty()) return emptyList()
-        val sortedY = points.map { it.y }.sorted()
-        val floorY = sortedY[sortedY.size / 2]
+        val floorY = medianY(points)
         return points.map { Vec3(it.x, floorY, it.z) }
+    }
+
+    /**
+     * Intersects a 3D camera center ray (rayOrigin + t * rayDir) with the horizontal plane y = planeY.
+     * Ensures reticle-aligned floor corner placement even when hit-tests miss dark corners or strike walls.
+     */
+    fun intersectRayWithHorizontalPlane(
+        rayOrigin: Vec3,
+        rayDir: Vec3,
+        planeY: Float,
+        minDistance: Float = 0.20f,
+        maxDistance: Float = 12.0f
+    ): Vec3? {
+        val dir = rayDir.normalized()
+        if (abs(dir.y) < 0.03f) return null
+        val t = (planeY - rayOrigin.y) / dir.y
+        if (t < minDistance || t > maxDistance) return null
+        return Vec3(
+            x = rayOrigin.x + dir.x * t,
+            y = planeY,
+            z = rayOrigin.z + dir.z * t
+        )
+    }
+
+    /**
+     * Estimates ceiling height along the vertical axis rising from the floor corner best aligned
+     * with the camera center ray. Works reliably even on featureless white ceilings without requiring
+     * ARCore plane or depth hits on the ceiling itself.
+     */
+    fun estimateCeilingHeightFromRay(
+        rayOrigin: Vec3,
+        rayDir: Vec3,
+        floorPoints: List<Vec3>,
+        floorY: Float,
+        preferredAnchor: Vec3? = null,
+        minHeightMeters: Float = 0.25f,
+        maxHeightMeters: Float = 8.0f
+    ): CeilingRayEstimate? {
+        if (floorPoints.isEmpty()) return null
+        val dir = rayDir.normalized()
+        val horizLenSq = dir.x * dir.x + dir.z * dir.z
+        if (horizLenSq < 1e-4f) return null
+        val horizLen = sqrt(horizLenSq)
+        val fwdX = dir.x / horizLen
+        val fwdZ = dir.z / horizLen
+
+        var bestPt: Vec3? = null
+        var bestScore = Float.NEGATIVE_INFINITY
+        var bestAlign = -1f
+
+        for (pt in floorPoints) {
+            val dx = pt.x - rayOrigin.x
+            val dz = pt.z - rayOrigin.z
+            val distXZ = hypot(dx.toDouble(), dz.toDouble()).toFloat()
+            if (distXZ < 0.12f) continue
+            val align = (dx * fwdX + dz * fwdZ) / distXZ
+            if (align < 0.20f) continue
+            val stickyBonus = if (preferredAnchor != null && distanceXZ(pt, preferredAnchor, 1.0f) < 0.05f) {
+                0.08f
+            } else {
+                0f
+            }
+            val score = align + stickyBonus
+            if (score > bestScore) {
+                bestScore = score
+                bestAlign = align
+                bestPt = pt
+            }
+        }
+
+        val anchor = bestPt ?: return null
+        val t = ((anchor.x - rayOrigin.x) * dir.x + (anchor.z - rayOrigin.z) * dir.z) / horizLenSq
+        if (t < 0.15f || t > 15.0f) return null
+
+        val ceilY = rayOrigin.y + t * dir.y
+        val rawHeight = ceilY - floorY
+        if (rawHeight < 0.05f) return null
+
+        val clampedHeight = rawHeight.coerceIn(minHeightMeters, maxHeightMeters)
+        val anchorBase = Vec3(anchor.x, floorY, anchor.z)
+        val topPoint = Vec3(anchor.x, floorY + clampedHeight, anchor.z)
+        return CeilingRayEstimate(
+            anchorBase = anchorBase,
+            topPoint = topPoint,
+            heightMeters = clampedHeight,
+            alignmentCos = bestAlign
+        )
     }
 
     /**
@@ -306,6 +416,78 @@ object MeasurementMath {
     }
 
     /**
+     * Scales magnetic close radius to the polygon's segment scale (3.5cm..14cm) so small desktop
+     * objects do not prematurely snap closed while full rooms retain a generous 14cm snap zone.
+     */
+    fun adaptiveCloseThresholdMeters(
+        points: List<Vec3>,
+        use3D: Boolean = false
+    ): Float {
+        if (points.size < 2) return 0.14f
+        var totalLen = 0f
+        var count = 0
+        for (i in 0 until points.size - 1) {
+            val seg = if (use3D) distance3D(points[i], points[i + 1], 1.0f)
+            else distanceXZ(points[i], points[i + 1], 1.0f)
+            if (seg > 0.01f) {
+                totalLen += seg
+                count++
+            }
+        }
+        if (count == 0) return 0.14f
+        val avgSeg = totalLen / count
+        return (avgSeg * 0.18f).coerceIn(0.035f, 0.14f)
+    }
+
+    fun canAutoCloseLoopAdaptive(
+        points: List<Vec3>,
+        candidate: Vec3,
+        use3D: Boolean = false
+    ): Boolean {
+        if (points.size < 3) return false
+        val threshold = adaptiveCloseThresholdMeters(points, use3D)
+        val dist = if (use3D) distance3D(points.first(), candidate, 1.0f)
+        else distanceXZ(points.first(), candidate, 1.0f)
+        return dist <= threshold
+    }
+
+    /**
+     * Computes the Newell normal vector of a 3D polygon. Its magnitude equals 2 * area on the
+     * polygon's best-fit plane (works for floors, vertical walls, and tilted surfaces alike).
+     */
+    fun polygonNewellNormal(points: List<Vec3>): Vec3 {
+        if (points.size < 3) return Vec3(0f, 1f, 0f)
+        var nx = 0.0
+        var ny = 0.0
+        var nz = 0.0
+        val n = points.size
+        for (i in 0 until n) {
+            val a = points[i]
+            val b = points[(i + 1) % n]
+            nx += (a.y.toDouble() - b.y.toDouble()) * (a.z.toDouble() + b.z.toDouble())
+            ny += (a.z.toDouble() - b.z.toDouble()) * (a.x.toDouble() + b.x.toDouble())
+            nz += (a.x.toDouble() - b.x.toDouble()) * (a.y.toDouble() + b.y.toDouble())
+        }
+        return Vec3(nx.toFloat(), ny.toFloat(), nz.toFloat())
+    }
+
+    fun isHorizontalPlane(points: List<Vec3>): Boolean {
+        if (points.size < 2) return true
+        if (points.size == 2) {
+            val dy = abs(points[1].y - points[0].y)
+            val dxz = distanceXZ(points[0], points[1], 1.0f)
+            return dxz > 0.01f && dy <= maxOf(0.10f, dxz * 0.22f)
+        }
+        val normal = polygonNewellNormal(points)
+        val len = normal.length()
+        if (len < 1e-6f) {
+            val ySpread = (points.maxOf { it.y } - points.minOf { it.y })
+            return ySpread <= 0.15f
+        }
+        return abs(normal.y / len) >= 0.78f
+    }
+
+    /**
      * Computes polygon area in square meters on the XZ floor plane using the Shoelace formula.
      */
     fun polygonAreaSqMeters(points: List<Vec3>, scaleFactor: Float = 1.0f): Float {
@@ -318,6 +500,16 @@ object MeasurementMath {
             sum += (a.x.toDouble() * b.z.toDouble()) - (b.x.toDouble() * a.z.toDouble())
         }
         return (abs(sum) * 0.5 * scaleFactor * scaleFactor).toFloat()
+    }
+
+    /**
+     * Computes polygon area in square meters on an arbitrary 3D plane (floors, walls, slopes)
+     * using Newell's method. Matches [polygonAreaSqMeters] identically on horizontal floors.
+     */
+    fun polygonArea3DSqMeters(points: List<Vec3>, scaleFactor: Float = 1.0f): Float {
+        if (points.size < 3) return 0f
+        val normal = polygonNewellNormal(points)
+        return (normal.length().toDouble() * 0.5 * scaleFactor * scaleFactor).toFloat()
     }
 
     fun polygonPerimeterMeters(
@@ -336,25 +528,57 @@ object MeasurementMath {
         return total
     }
 
+    fun polygonPerimeter3DMeters(
+        points: List<Vec3>,
+        closed: Boolean,
+        scaleFactor: Float = 1.0f
+    ): Float {
+        if (points.size < 2) return 0f
+        var total = 0f
+        for (i in 0 until points.size - 1) {
+            total += distance3D(points[i], points[i + 1], scaleFactor)
+        }
+        if (closed && points.size >= 3) {
+            total += distance3D(points.last(), points.first(), scaleFactor)
+        }
+        return total
+    }
+
     fun computeRoomMetrics(
         floorPoints: List<Vec3>,
         closed: Boolean,
         ceilingHeightMeters: Float,
-        scaleFactor: Float = 1.0f
+        scaleFactor: Float = 1.0f,
+        use3DPlane: Boolean = false
     ): RoomMetrics {
-        val projected = projectToFloorPlane(floorPoints)
+        val workingPts = if (use3DPlane) floorPoints else projectToFloorPlane(floorPoints)
         val safeHeight = (ceilingHeightMeters * scaleFactor).coerceAtLeast(0f)
         val wallLengths = ArrayList<Float>()
-        if (projected.size >= 2) {
-            for (i in 0 until projected.size - 1) {
-                wallLengths.add(distanceXZ(projected[i], projected[i + 1], scaleFactor))
+        if (workingPts.size >= 2) {
+            for (i in 0 until workingPts.size - 1) {
+                val seg = if (use3DPlane) {
+                    distance3D(workingPts[i], workingPts[i + 1], scaleFactor)
+                } else {
+                    distanceXZ(workingPts[i], workingPts[i + 1], scaleFactor)
+                }
+                wallLengths.add(seg)
             }
-            if (closed && projected.size >= 3) {
-                wallLengths.add(distanceXZ(projected.last(), projected.first(), scaleFactor))
+            if (closed && workingPts.size >= 3) {
+                val closeSeg = if (use3DPlane) {
+                    distance3D(workingPts.last(), workingPts.first(), scaleFactor)
+                } else {
+                    distanceXZ(workingPts.last(), workingPts.first(), scaleFactor)
+                }
+                wallLengths.add(closeSeg)
             }
         }
         val perimeter = wallLengths.sum()
-        val floorArea = if (projected.size >= 3) polygonAreaSqMeters(projected, scaleFactor) else 0f
+        val floorArea = if (workingPts.size >= 3) {
+            if (use3DPlane) polygonArea3DSqMeters(workingPts, scaleFactor)
+            else polygonAreaSqMeters(workingPts, scaleFactor)
+        } else {
+            0f
+        }
         val wallArea = perimeter * safeHeight
         val volume = floorArea * safeHeight
         return RoomMetrics(
@@ -364,6 +588,18 @@ object MeasurementMath {
             wallAreaSqM = wallArea,
             volumeCubicM = volume,
             wallLengthsM = wallLengths
+        )
+    }
+
+    fun computePlanMetrics(plan: SavedPlan): RoomMetrics {
+        val use3D = plan.mode == MeasureMode.STRAIGHT ||
+            (plan.mode == MeasureMode.AREA && !isHorizontalPlane(plan.points))
+        return computeRoomMetrics(
+            floorPoints = plan.points,
+            closed = plan.closed,
+            ceilingHeightMeters = plan.ceilingHeightM,
+            scaleFactor = plan.scaleFactor,
+            use3DPlane = use3D
         )
     }
 
@@ -412,7 +648,11 @@ object MeasurementMath {
     ): String {
         val safe = sqMeters.coerceAtLeast(0f)
         return when (unit) {
-            AreaUnit.SQ_M -> String.format(locale, "%.2f m²", safe)
+            AreaUnit.SQ_M -> if (safe > 0f && safe < 0.01f) {
+                String.format(locale, "%.1f cm²", safe * 10000f)
+            } else {
+                String.format(locale, "%.2f m²", safe)
+            }
             AreaUnit.PYEONG -> String.format(locale, "%.2f %s", sqMetersToPyeong(safe), pyeongLabel)
             AreaUnit.SQ_FT -> String.format(locale, "%.1f ft²", sqMetersToSqFt(safe))
             AreaUnit.TATAMI -> String.format(locale, "%.1f %s", sqMetersToTatami(safe), tatamiLabel)
@@ -441,5 +681,52 @@ object MeasurementMath {
         val cx = (minX + maxX) * 0.5f
         val cz = (minZ + maxZ) * 0.5f
         return points.map { Vec2(it.x - cx, it.z - cz) }
+    }
+
+    /**
+     * Projects any 3D plan polygon into centered 2D blueprint coordinates.
+     * Horizontal floors keep standard XZ top-down layout; vertical walls or tilted polygons
+     * are unfolded onto their own best-fit 2D plane so blueprints never collapse into a line.
+     */
+    fun toCentered2DForPlan(points: List<Vec3>, mode: MeasureMode): List<Vec2> {
+        if (points.isEmpty()) return emptyList()
+        if (mode == MeasureMode.FLOORPLAN || isHorizontalPlane(points)) {
+            return toCentered2D(projectToFloorPlane(points))
+        }
+        if (points.size == 2) {
+            val len = distance3D(points[0], points[1], 1.0f)
+            return listOf(Vec2(-len * 0.5f, 0f), Vec2(len * 0.5f, 0f))
+        }
+
+        val normal = polygonNewellNormal(points).normalized()
+        if (normal.length() < 0.5f) {
+            return toCentered2D(points)
+        }
+
+        val worldUp = Vec3(0f, 1f, 0f)
+        var uAxis = worldUp.cross(normal).normalized()
+        if (uAxis.length() < 0.5f) {
+            uAxis = Vec3(1f, 0f, 0f).cross(normal).normalized()
+        }
+        var vAxis = normal.cross(uAxis).normalized()
+        if (vAxis.y < 0f) {
+            vAxis = vAxis * -1f
+        }
+
+        // Screen Y points downward, so negate vAxis to keep world-up at the top of the 2D blueprint.
+        val raw2d = points.map { p -> Vec2(p.dot(uAxis), -p.dot(vAxis)) }
+        var minU = Float.MAX_VALUE
+        var maxU = -Float.MAX_VALUE
+        var minV = Float.MAX_VALUE
+        var maxV = -Float.MAX_VALUE
+        for (p in raw2d) {
+            if (p.x < minU) minU = p.x
+            if (p.x > maxU) maxU = p.x
+            if (p.y < minV) minV = p.y
+            if (p.y > maxV) maxV = p.y
+        }
+        val cu = (minU + maxU) * 0.5f
+        val cv = (minV + maxV) * 0.5f
+        return raw2d.map { Vec2(it.x - cu, it.y - cv) }
     }
 }

@@ -1,6 +1,7 @@
 package org.allpick.arruler
 
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Bundle
@@ -125,22 +126,26 @@ class FloorPlanActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btnExportPdf).setOnClickListener { exportFile(asPdf = true, share = false) }
         findViewById<Button>(R.id.btnSharePlan).setOnClickListener { exportFile(asPdf = true, share = true) }
 
-        val start3D = intent.getBooleanExtra(EXTRA_START_3D, false) && plan.ceilingHeightM > 0.1f
+        val has3DHeight = plan.ceilingHeightM > 0.05f
+        btnTab3D.visibility = if (has3DHeight) View.VISIBLE else View.GONE
+
+        val start3D = intent.getBooleanExtra(EXTRA_START_3D, false) && has3DHeight
         setPreviewMode(start3D)
         renderPlanDetails()
     }
 
     private fun setPreviewMode(is3D: Boolean) {
-        floorPlanView.is3DMode = is3D
-        if (is3D) {
-            btnTab3D.setBackgroundColor(Color.parseColor("#0EA5E9"))
+        val effective3D = is3D && plan.ceilingHeightM > 0.05f
+        floorPlanView.is3DMode = effective3D
+        if (effective3D) {
+            btnTab3D.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#0EA5E9"))
             btnTab3D.setTextColor(Color.WHITE)
-            btnTab2D.setBackgroundColor(Color.parseColor("#1E293B"))
+            btnTab2D.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#1E293B"))
             btnTab2D.setTextColor(Color.parseColor("#CBD5E1"))
         } else {
-            btnTab2D.setBackgroundColor(Color.parseColor("#0EA5E9"))
+            btnTab2D.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#0EA5E9"))
             btnTab2D.setTextColor(Color.WHITE)
-            btnTab3D.setBackgroundColor(Color.parseColor("#1E293B"))
+            btnTab3D.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#1E293B"))
             btnTab3D.setTextColor(Color.parseColor("#CBD5E1"))
         }
     }
@@ -162,23 +167,35 @@ class FloorPlanActivity : AppCompatActivity() {
         floorPlanView.setPlan(plan)
 
         val locale = Locale.getDefault()
-        val metrics = MeasurementMath.computeRoomMetrics(
-            plan.points, plan.closed, plan.ceilingHeightM, plan.scaleFactor
-        )
+        val metrics = MeasurementMath.computePlanMetrics(plan)
 
         metricsContainer.removeAllViews()
-        val rows = listOf(
-            getString(R.string.metric_floor_area) to
-                "${MeasurementMath.formatArea(metrics.floorAreaSqM, AreaUnit.SQ_M, pyeongLabel, tatamiLabel, locale)}  (${MeasurementMath.formatArea(metrics.floorAreaSqM, areaUnit, pyeongLabel, tatamiLabel, locale)})",
+        val secondaryAreaUnit = if (areaUnit == AreaUnit.SQ_M) AreaUnit.PYEONG else areaUnit
+        val rows = ArrayList<Pair<String, String>>()
+        if (metrics.floorAreaSqM > 0.0001f) {
+            rows.add(
+                getString(R.string.metric_floor_area) to
+                    "${MeasurementMath.formatArea(metrics.floorAreaSqM, AreaUnit.SQ_M, pyeongLabel, tatamiLabel, locale)}  (${MeasurementMath.formatArea(metrics.floorAreaSqM, secondaryAreaUnit, pyeongLabel, tatamiLabel, locale)})"
+            )
+        }
+        rows.add(
             getString(R.string.metric_perimeter) to
-                MeasurementMath.formatLength(metrics.perimeterM, lengthUnit, locale),
-            getString(R.string.metric_ceiling_height) to
-                MeasurementMath.formatLength(metrics.ceilingHeightM, lengthUnit, locale),
-            getString(R.string.metric_wall_area) to
-                MeasurementMath.formatArea(metrics.wallAreaSqM, AreaUnit.SQ_M, pyeongLabel, tatamiLabel, locale),
-            getString(R.string.metric_volume) to
-                MeasurementMath.formatVolume(metrics.volumeCubicM, locale)
+                MeasurementMath.formatLength(metrics.perimeterM, lengthUnit, locale)
         )
+        if (plan.ceilingHeightM > 0.05f) {
+            rows.add(
+                getString(R.string.metric_ceiling_height) to
+                    MeasurementMath.formatLength(metrics.ceilingHeightM, lengthUnit, locale)
+            )
+            rows.add(
+                getString(R.string.metric_wall_area) to
+                    MeasurementMath.formatArea(metrics.wallAreaSqM, AreaUnit.SQ_M, pyeongLabel, tatamiLabel, locale)
+            )
+            rows.add(
+                getString(R.string.metric_volume) to
+                    MeasurementMath.formatVolume(metrics.volumeCubicM, locale)
+            )
+        }
         rows.forEachIndexed { idx, (label, value) ->
             metricsContainer.addView(buildKeyValueRow(label, value, idx > 0))
         }

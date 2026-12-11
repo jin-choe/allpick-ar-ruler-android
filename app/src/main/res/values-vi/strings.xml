@@ -33,8 +33,9 @@
     <string name="hint_straight_end">Ngắm vào điểm kết thúc và nhấn + để khóa chiều dài</string>
     <string name="hint_area_tap">Chạm từng góc · Quay gần điểm đầu để tự động khép kín</string>
     <string name="hint_floor_step1">Bước 1/2: Chạm các góc sàn phòng (hỗ trợ bắt góc 90°)</string>
-    <string name="hint_floor_step2">Bước 2/2: Ngắm vào góc trần và nhấn Đặt chiều cao</string>
+    <string name="hint_floor_step2">Bước 2/2: Ngắm lên góc trần phía trên và nhấn ✓ (hoặc chọn sẵn)</string>
     <string name="hint_magnetic_close">Khớp điểm đầu! Nhấn + để khép kín vòng</string>
+    <string name="hint_area_closed">Đã khép kín đa giác! Nhấn ✓ hoặc Xong để lưu và xem</string>
 
     <!-- AR Controls -->
     <string name="btn_add_point">Thêm điểm</string>

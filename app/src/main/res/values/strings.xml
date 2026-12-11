@@ -33,8 +33,9 @@
     <string name="hint_straight_end">Aim at end point and tap + to lock length</string>
     <string name="hint_area_tap">Tap each corner · Return near start to auto-close</string>
     <string name="hint_floor_step1">Step 1/2: Tap room floor corners (90° snap supported)</string>
-    <string name="hint_floor_step2">Step 2/2: Aim at the ceiling corner and tap Confirm Height</string>
+    <string name="hint_floor_step2">Step 2/2: Aim up at a ceiling corner and tap ✓ (or Preset)</string>
     <string name="hint_magnetic_close">Snap to Start! Tap + to close loop</string>
+    <string name="hint_area_closed">Polygon closed! Tap ✓ or Finish to save and view</string>
 
     <!-- AR Controls -->
     <string name="btn_add_point">Add Point</string>

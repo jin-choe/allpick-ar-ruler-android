@@ -33,8 +33,9 @@
     <string name="hint_straight_end">Наведите на конечную точку и нажмите +, чтобы зафиксировать длину</string>
     <string name="hint_area_tap">Отмечайте каждый угол · Вернитесь к началу для автозамыкания</string>
     <string name="hint_floor_step1">Шаг 1/2: Отметьте углы пола комнаты (доступна привязка 90°)</string>
-    <string name="hint_floor_step2">Шаг 2/2: Наведите на угол потолка и нажмите «Задать высоту»</string>
+    <string name="hint_floor_step2">Шаг 2/2: Наведите вверх на угол потолка и нажмите ✓ (или пресет)</string>
     <string name="hint_magnetic_close">Привязка к началу! Нажмите +, чтобы замкнуть контур</string>
+    <string name="hint_area_closed">Контур замкнут! Нажмите ✓ или «Готово», чтобы сохранить план</string>
 
     <!-- AR Controls -->
     <string name="btn_add_point">Добавить точку</string>

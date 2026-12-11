@@ -255,9 +255,7 @@ class MainActivity : AppCompatActivity() {
         val dateFmt = SimpleDateFormat("yyyy-MM-dd HH:mm", locale)
 
         plans.forEachIndexed { index, plan ->
-            val metrics = MeasurementMath.computeRoomMetrics(
-                plan.points, plan.closed, plan.ceilingHeightM, plan.scaleFactor
-            )
+            val metrics = MeasurementMath.computePlanMetrics(plan)
 
             val card = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
@@ -279,6 +277,10 @@ class MainActivity : AppCompatActivity() {
                 setOnClickListener {
                     val intent = Intent(this@MainActivity, FloorPlanActivity::class.java).apply {
                         putExtra(FloorPlanActivity.EXTRA_PLAN_ID, plan.id)
+                        putExtra(
+                            FloorPlanActivity.EXTRA_START_3D,
+                            plan.mode == MeasureMode.FLOORPLAN && plan.ceilingHeightM > 0.05f
+                        )
                     }
                     startActivity(intent)
                 }
@@ -296,10 +298,14 @@ class MainActivity : AppCompatActivity() {
                 setTypeface(typeface, Typeface.BOLD)
             }
 
-            val summaryText = if (metrics.floorAreaSqM > 0.01f) {
-                "${MeasurementMath.formatArea(metrics.floorAreaSqM, AreaUnit.SQ_M, pyeongLabel, tatamiLabel, locale)} " +
-                    "(${MeasurementMath.formatArea(metrics.floorAreaSqM, AreaUnit.PYEONG, pyeongLabel, tatamiLabel, locale)})  •  " +
-                    "H ${MeasurementMath.formatLength(metrics.ceilingHeightM, unit, locale)}"
+            val summaryText = if (metrics.floorAreaSqM > 0.0001f) {
+                val baseArea = "${MeasurementMath.formatArea(metrics.floorAreaSqM, AreaUnit.SQ_M, pyeongLabel, tatamiLabel, locale)} " +
+                    "(${MeasurementMath.formatArea(metrics.floorAreaSqM, AreaUnit.PYEONG, pyeongLabel, tatamiLabel, locale)})"
+                if (plan.ceilingHeightM > 0.05f) {
+                    "$baseArea  •  H ${MeasurementMath.formatLength(metrics.ceilingHeightM, unit, locale)}"
+                } else {
+                    "$baseArea  •  ${MeasurementMath.formatLength(metrics.perimeterM, unit, locale)}"
+                }
             } else {
                 MeasurementMath.formatLength(metrics.perimeterM, unit, locale)
             }

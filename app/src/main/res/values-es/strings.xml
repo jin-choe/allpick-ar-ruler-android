@@ -33,8 +33,9 @@
     <string name="hint_straight_end">Apunta al punto final y toca + para fijar la longitud</string>
     <string name="hint_area_tap">Toca cada esquina · Vuelve al inicio para cerrar automáticamente</string>
     <string name="hint_floor_step1">Paso 1/2: Toca las esquinas del suelo (ajuste 90° compatible)</string>
-    <string name="hint_floor_step2">Paso 2/2: Apunta a la esquina del techo y toca Fijar altura</string>
+    <string name="hint_floor_step2">Paso 2/2: Apunta arriba a una esquina del techo y toca ✓ (o preajuste)</string>
     <string name="hint_magnetic_close">¡Ajustado al inicio! Toca + para cerrar el perímetro</string>
+    <string name="hint_area_closed">¡Polígono cerrado! Toca ✓ o Finalizar para guardar y ver</string>
 
     <!-- AR Controls -->
     <string name="btn_add_point">Añadir punto</string>

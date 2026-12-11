@@ -93,6 +93,9 @@ class ArMeasureActivity : AppCompatActivity(), GLSurfaceView.Renderer {
     private var polygonClosed = false
     private var measuringCeilingStep = false
     private var measuredCeilingHeightM = 2.40f
+    private var liveCeilingHeightM: Float? = null
+    private var liveCeilingAnchor: Vec3? = null
+    private var pendingResetOnResume = false
     private var lastRawStraightMeters: Float? = null
 
     private val pointStabilizer = PointStabilizer(windowSize = 7, maxSpreadMeters = 0.055f)
@@ -213,6 +216,9 @@ class ArMeasureActivity : AppCompatActivity(), GLSurfaceView.Renderer {
                 if (measuringCeilingStep) {
                     measuringCeilingStep = false
                     polygonClosed = false
+                    liveCeilingHeightM = null
+                    liveCeilingAnchor = null
+                    pointStabilizer.clear()
                 } else if (polygonClosed) {
                     polygonClosed = false
                 } else if (points.isNotEmpty()) {
@@ -242,6 +248,11 @@ class ArMeasureActivity : AppCompatActivity(), GLSurfaceView.Renderer {
             points.clear()
             polygonClosed = false
             measuringCeilingStep = false
+            measuredCeilingHeightM = 2.40f
+            liveCeilingHeightM = null
+            liveCeilingAnchor = null
+            latestAimPoint = null
+            latestCanMagneticClose = false
             pointStabilizer.clear()
         }
         refreshModeUI()
@@ -252,6 +263,11 @@ class ArMeasureActivity : AppCompatActivity(), GLSurfaceView.Renderer {
             points.clear()
             polygonClosed = false
             measuringCeilingStep = false
+            measuredCeilingHeightM = 2.40f
+            liveCeilingHeightM = null
+            liveCeilingAnchor = null
+            latestAimPoint = null
+            latestCanMagneticClose = false
             pointStabilizer.clear()
         }
         refreshModeUI()
@@ -278,28 +294,39 @@ class ArMeasureActivity : AppCompatActivity(), GLSurfaceView.Renderer {
         val conf: ConfidenceLevel
         val mode: MeasureMode
         val isCeilingStep: Boolean
+        val isClosed: Boolean
         val magneticClose: Boolean
+        val liveCeilH: Float?
 
         synchronized(stateLock) {
             aim = latestAimPoint
             conf = latestConfidence
             mode = currentMode
             isCeilingStep = measuringCeilingStep
+            isClosed = polygonClosed
             magneticClose = latestCanMagneticClose
+            liveCeilH = liveCeilingHeightM
+        }
+
+        if (isCeilingStep) {
+            if (liveCeilH == null) {
+                Toast.makeText(this, R.string.hint_floor_step2, Toast.LENGTH_SHORT).show()
+                return
+            }
+            synchronized(stateLock) {
+                measuredCeilingHeightM = liveCeilH.coerceIn(0.25f, 8.0f)
+            }
+            saveAndOpenFloorPlan(start3D = true)
+            return
+        }
+
+        if (isClosed && mode == MeasureMode.AREA) {
+            saveAndOpenFloorPlan(start3D = false)
+            return
         }
 
         if (aim == null || conf == ConfidenceLevel.LOW) {
             Toast.makeText(this, R.string.point_low_conf_warning, Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        if (isCeilingStep) {
-            val baseY = synchronized(stateLock) { points.firstOrNull()?.y ?: 0f }
-            val rawHeight = (aim.y - baseY).coerceIn(1.2f, 6.0f)
-            synchronized(stateLock) {
-                measuredCeilingHeightM = rawHeight
-            }
-            saveAndOpenFloorPlan(start3D = true)
             return
         }
 
@@ -310,9 +337,23 @@ class ArMeasureActivity : AppCompatActivity(), GLSurfaceView.Renderer {
                 polygonClosed = true
                 if (mode == MeasureMode.FLOORPLAN) {
                     measuringCeilingStep = true
+                    liveCeilingHeightM = null
+                    liveCeilingAnchor = null
+                    pointStabilizer.clear()
                 }
             } else {
                 val finalPt = computeProcessedVertex(aim, mode)
+                val prev = points.lastOrNull()
+                if (prev != null) {
+                    val minSep = if (mode == MeasureMode.FLOORPLAN) {
+                        MeasurementMath.distanceXZ(prev, finalPt, 1.0f)
+                    } else {
+                        MeasurementMath.distance3D(prev, finalPt, 1.0f)
+                    }
+                    if (minSep < 0.02f) {
+                        return
+                    }
+                }
                 points.add(finalPt)
 
                 if (mode == MeasureMode.STRAIGHT && points.size >= 2 && points.size % 2 == 0) {
@@ -329,8 +370,24 @@ class ArMeasureActivity : AppCompatActivity(), GLSurfaceView.Renderer {
         if (mode == MeasureMode.STRAIGHT || points.isEmpty()) {
             return rawAim
         }
-        val floorY = points.first().y
-        val flatCandidate = Vec3(rawAim.x, floorY, rawAim.z)
+        val firstY = points.first().y
+        if (mode == MeasureMode.AREA) {
+            // Allow vertical walls, windows, and tilted surfaces in 3D; only flatten/snap when measuring a horizontal surface.
+            val allHorizontal = points.all { kotlin.math.abs(it.y - firstY) <= 0.12f } &&
+                kotlin.math.abs(rawAim.y - firstY) <= 0.12f
+            if (!allHorizontal) {
+                return rawAim
+            }
+            val flatCandidate = Vec3(rawAim.x, firstY, rawAim.z)
+            if (!snap90Enabled || points.size < 2) {
+                return flatCandidate
+            }
+            val refDir = Vec2(points[1].x - points[0].x, points[1].z - points[0].z)
+            return MeasurementMath.snapOrthogonalXZ(points.last(), flatCandidate, refDir, 7.5f)
+        }
+
+        // FLOORPLAN mode: lock corners to unified horizontal floor plane + optional 90° snap.
+        val flatCandidate = Vec3(rawAim.x, firstY, rawAim.z)
         if (!snap90Enabled || points.size < 2) {
             return flatCandidate
         }
@@ -359,10 +416,18 @@ class ArMeasureActivity : AppCompatActivity(), GLSurfaceView.Renderer {
                 synchronized(stateLock) {
                     polygonClosed = true
                     measuringCeilingStep = true
+                    liveCeilingHeightM = null
+                    liveCeilingAnchor = null
+                    pointStabilizer.clear()
                 }
                 refreshModeUI()
             }
             mode == MeasureMode.FLOORPLAN && isCeilingStep -> {
+                synchronized(stateLock) {
+                    liveCeilingHeightM?.let {
+                        measuredCeilingHeightM = it.coerceIn(0.25f, 8.0f)
+                    }
+                }
                 saveAndOpenFloorPlan(start3D = true)
             }
             mode == MeasureMode.AREA -> {
@@ -383,10 +448,10 @@ class ArMeasureActivity : AppCompatActivity(), GLSurfaceView.Renderer {
     private fun saveAndOpenFloorPlan(start3D: Boolean) {
         val snapshot: SavedPlan
         synchronized(stateLock) {
-            val projected = if (currentMode == MeasureMode.STRAIGHT) {
-                points.toList()
-            } else {
-                MeasurementMath.projectToFloorPlane(points)
+            val projected = when {
+                currentMode == MeasureMode.STRAIGHT -> points.toList()
+                currentMode == MeasureMode.AREA && !MeasurementMath.isHorizontalPlane(points) -> points.toList()
+                else -> MeasurementMath.projectToFloorPlane(points)
             }
             val stamp = SimpleDateFormat("MM/dd HH:mm", Locale.getDefault()).format(Date())
             val title = if (currentMode == MeasureMode.STRAIGHT) {
@@ -406,6 +471,7 @@ class ArMeasureActivity : AppCompatActivity(), GLSurfaceView.Renderer {
             )
         }
         RulerPrefs.savePlan(this, snapshot)
+        pendingResetOnResume = true
         val openFloorPlan = {
             if (!isFinishing && !isDestroyed) {
                 val intent = Intent(this, FloorPlanActivity::class.java).apply {
@@ -511,13 +577,16 @@ class ArMeasureActivity : AppCompatActivity(), GLSurfaceView.Renderer {
 
         val count: Int
         val isCeilingStep: Boolean
+        val isClosed: Boolean
         synchronized(stateLock) {
             count = points.size
             isCeilingStep = measuringCeilingStep
+            isClosed = polygonClosed
         }
 
+        val readyToFinish = isCeilingStep || (currentMode == MeasureMode.AREA && isClosed)
         btnHeightPreset.visibility = if (currentMode == MeasureMode.FLOORPLAN && isCeilingStep) View.VISIBLE else View.GONE
-        btnCapturePoint.text = if (isCeilingStep) "✓" else "+"
+        btnCapturePoint.text = if (readyToFinish) "✓" else "+"
 
         when {
             currentMode == MeasureMode.FLOORPLAN && !isCeilingStep && count >= 3 -> {
@@ -605,6 +674,11 @@ class ArMeasureActivity : AppCompatActivity(), GLSurfaceView.Renderer {
             }
         }
 
+        if (pendingResetOnResume) {
+            pendingResetOnResume = false
+            resetMeasurement()
+        }
+
         try {
             arSession?.resume()
         } catch (_: Throwable) {
@@ -682,25 +756,119 @@ class ArMeasureActivity : AppCompatActivity(), GLSurfaceView.Renderer {
             val planes = session.getAllTrackables(Plane::class.java)
             planeRenderer.drawPlanes(planes, viewMatrix, projMatrix)
 
-            // Hybrid high-accuracy hit-test at screen center reticle
+            // Camera center ray in ARCore world space (-Z is forward along camera view axis)
+            val camPose = camera.displayOrientedPose
+            val rayOrigin = Vec3(camPose.tx(), camPose.ty(), camPose.tz())
+            val zAxis = camPose.zAxis
+            val rayDir = Vec3(-zAxis[0], -zAxis[1], -zAxis[2])
+
+            val modeSnapshot: MeasureMode
+            val isCeilingSnapshot: Boolean
+            val isClosedSnapshot: Boolean
+            val ptsSnapshot: List<Vec3>
+            val prevAnchorSnapshot: Vec3?
+            synchronized(stateLock) {
+                modeSnapshot = currentMode
+                isCeilingSnapshot = measuringCeilingStep
+                isClosedSnapshot = polygonClosed
+                ptsSnapshot = points.toList()
+                prevAnchorSnapshot = liveCeilingAnchor
+            }
+
             val cx = surfaceView.width * 0.5f
             val cy = surfaceView.height * 0.5f
-            val hit = HybridHitTester.hitTest(frame, cx, cy, rawDepthSupported)
 
             val stabilized: Vec3?
             val conf: ConfidenceLevel
             val src: HitSource
             val stability: Float
-            if (hit != null) {
-                stabilized = pointStabilizer.addSample(hit.worldPoint)
-                conf = hit.confidence
-                src = hit.source
-                stability = pointStabilizer.stabilityScore()
+            var newCeilHeight: Float? = null
+            var newCeilAnchor: Vec3? = prevAnchorSnapshot
+
+            if (isCeilingSnapshot && ptsSnapshot.isNotEmpty()) {
+                // Step 2 (Ceiling Height): intersect camera ray with the vertical axis above the
+                // aligned floor corner so featureless white ceilings track smoothly at 60fps.
+                val floorY = MeasurementMath.medianY(ptsSnapshot)
+                val rayEst = MeasurementMath.estimateCeilingHeightFromRay(
+                    rayOrigin = rayOrigin,
+                    rayDir = rayDir,
+                    floorPoints = ptsSnapshot,
+                    floorY = floorY,
+                    preferredAnchor = prevAnchorSnapshot
+                )
+                if (rayEst != null) {
+                    val smoothTop = pointStabilizer.addSample(rayEst.topPoint)
+                    val smoothH = (smoothTop.y - floorY).coerceIn(0.25f, 8.0f)
+                    stabilized = Vec3(rayEst.anchorBase.x, floorY + smoothH, rayEst.anchorBase.z)
+                    newCeilHeight = smoothH
+                    newCeilAnchor = rayEst.anchorBase
+                    conf = ConfidenceLevel.HIGH
+                    src = HitSource.PLANE_POLYGON
+                    stability = pointStabilizer.stabilityScore()
+                } else {
+                    val hit = HybridHitTester.hitTest(frame, cx, cy, rawDepthSupported)
+                    if (hit != null && hit.worldPoint.y > floorY + 0.25f) {
+                        val smoothTop = pointStabilizer.addSample(hit.worldPoint)
+                        val smoothH = (smoothTop.y - floorY).coerceIn(0.25f, 8.0f)
+                        val fallbackAnchor = prevAnchorSnapshot ?: ptsSnapshot.first()
+                        stabilized = Vec3(fallbackAnchor.x, floorY + smoothH, fallbackAnchor.z)
+                        newCeilHeight = smoothH
+                        newCeilAnchor = fallbackAnchor
+                        conf = hit.confidence
+                        src = hit.source
+                        stability = pointStabilizer.stabilityScore()
+                    } else {
+                        stabilized = null
+                        conf = ConfidenceLevel.LOW
+                        src = HitSource.NONE
+                        stability = 0f
+                    }
+                }
             } else {
-                stabilized = null
-                conf = ConfidenceLevel.LOW
-                src = HitSource.NONE
-                stability = 0f
+                // Hybrid high-accuracy hit-test at screen center reticle
+                val hit = HybridHitTester.hitTest(frame, cx, cy, rawDepthSupported)
+                var candidatePt: Vec3? = hit?.worldPoint
+                var candidateConf: ConfidenceLevel = hit?.confidence ?: ConfidenceLevel.LOW
+                var candidateSrc: HitSource = hit?.source ?: HitSource.NONE
+
+                // In Floorplan Step 1 after the first floor point is locked, project the camera ray
+                // onto the locked floor plane whenever a wall hit or dark corner would misalign the reticle.
+                if (modeSnapshot == MeasureMode.FLOORPLAN && !isClosedSnapshot && ptsSnapshot.isNotEmpty()) {
+                    val floorY = ptsSnapshot.first().y
+                    val hitOnFloor = hit != null && kotlin.math.abs(hit.worldPoint.y - floorY) <= 0.09f
+                    if (hitOnFloor) {
+                        candidatePt = Vec3(hit!!.worldPoint.x, floorY, hit.worldPoint.z)
+                        candidateConf = hit.confidence
+                        candidateSrc = hit.source
+                    } else {
+                        val floorRayHit = MeasurementMath.intersectRayWithHorizontalPlane(
+                            rayOrigin = rayOrigin,
+                            rayDir = rayDir,
+                            planeY = floorY
+                        )
+                        if (floorRayHit != null) {
+                            candidatePt = floorRayHit
+                            candidateConf = ConfidenceLevel.MEDIUM
+                            candidateSrc = HitSource.PLANE_POLYGON
+                        } else {
+                            candidatePt = null
+                            candidateConf = ConfidenceLevel.LOW
+                            candidateSrc = HitSource.NONE
+                        }
+                    }
+                }
+
+                if (candidatePt != null) {
+                    stabilized = pointStabilizer.addSample(candidatePt)
+                    conf = candidateConf
+                    src = candidateSrc
+                    stability = pointStabilizer.stabilityScore()
+                } else {
+                    stabilized = null
+                    conf = ConfidenceLevel.LOW
+                    src = HitSource.NONE
+                    stability = 0f
+                }
             }
 
             val hudSnapshot: HudFrameState
@@ -709,6 +877,10 @@ class ArMeasureActivity : AppCompatActivity(), GLSurfaceView.Renderer {
                 latestAimPoint = stabilized
                 latestConfidence = conf
                 latestHitSource = src
+                if (measuringCeilingStep && newCeilHeight != null) {
+                    liveCeilingHeightM = newCeilHeight
+                    liveCeilingAnchor = newCeilAnchor
+                }
 
                 val previewAim = if (stabilized != null && !measuringCeilingStep) {
                     computeProcessedVertex(stabilized, currentMode)
@@ -721,10 +893,20 @@ class ArMeasureActivity : AppCompatActivity(), GLSurfaceView.Renderer {
                     !polygonClosed &&
                     !measuringCeilingStep &&
                     points.size >= 3 &&
-                    MeasurementMath.canAutoCloseLoop(points.first(), previewAim, points.size)
+                    MeasurementMath.canAutoCloseLoopAdaptive(
+                        points = points,
+                        candidate = previewAim,
+                        use3D = (currentMode == MeasureMode.AREA)
+                    )
                 latestCanMagneticClose = canClose
 
                 val finalPreview = if (canClose) points.first() else previewAim
+                val activeCeilAnchor = if (measuringCeilingStep) {
+                    liveCeilingAnchor ?: points.firstOrNull()
+                } else {
+                    points.firstOrNull()
+                }
+                val activeCeilHeight = liveCeilingHeightM ?: measuredCeilingHeightM
 
                 hudSnapshot = HudFrameState(
                     vpMatrix = vpMatrix.copyOf(),
@@ -736,8 +918,8 @@ class ArMeasureActivity : AppCompatActivity(), GLSurfaceView.Renderer {
                     stabilityScore = stability,
                     canMagneticClose = canClose,
                     measuringCeiling = measuringCeilingStep,
-                    ceilingAnchorBase = points.firstOrNull(),
-                    ceilingHeightMeters = measuredCeilingHeightM,
+                    ceilingAnchorBase = activeCeilAnchor,
+                    ceilingHeightMeters = activeCeilHeight,
                     lengthUnit = lengthUnit,
                     scaleFactor = scaleFactor
                 )
@@ -763,11 +945,15 @@ class ArMeasureActivity : AppCompatActivity(), GLSurfaceView.Renderer {
         val mode: MeasureMode
         val closed: Boolean
         val isCeiling: Boolean
+        val liveCeilH: Float?
+        val fallbackCeilH: Float
         synchronized(stateLock) {
             ptsCopy = points.toList()
             mode = currentMode
             closed = polygonClosed
             isCeiling = measuringCeilingStep
+            liveCeilH = liveCeilingHeightM
+            fallbackCeilH = measuredCeilingHeightM
         }
 
         runOnUiThread {
@@ -793,9 +979,10 @@ class ArMeasureActivity : AppCompatActivity(), GLSurfaceView.Renderer {
 
             // 2. Step-by-step guidance hint
             tvGuidanceHint.text = when {
+                isCeiling -> getString(R.string.hint_floor_step2)
+                closed && mode == MeasureMode.AREA -> getString(R.string.hint_area_closed)
                 conf == ConfidenceLevel.LOW -> getString(R.string.hint_scan_surface)
                 canClose -> getString(R.string.hint_magnetic_close)
-                isCeiling -> getString(R.string.hint_floor_step2)
                 mode == MeasureMode.STRAIGHT -> getString(
                     if (ptsCopy.size % 2 == 0) R.string.hint_straight_start else R.string.hint_straight_end
                 )
@@ -807,9 +994,10 @@ class ArMeasureActivity : AppCompatActivity(), GLSurfaceView.Renderer {
             val locale = Locale.getDefault()
             val pyeongLabel = getString(R.string.unit_pyeong)
             val tatamiLabel = getString(R.string.unit_tatami)
+            val secondaryAreaUnit = if (areaUnit == AreaUnit.SQ_M) AreaUnit.PYEONG else areaUnit
 
-            if (isCeiling && aimPoint != null && ptsCopy.isNotEmpty()) {
-                val liveH = ((aimPoint.y - ptsCopy.first().y) * scaleFactor).coerceAtLeast(0f)
+            if (isCeiling && ptsCopy.isNotEmpty()) {
+                val liveH = ((liveCeilH ?: fallbackCeilH) * scaleFactor).coerceAtLeast(0f)
                 tvPrimaryReadout.text = "H " + MeasurementMath.formatLength(liveH, lengthUnit, locale)
                 val area = MeasurementMath.polygonAreaSqMeters(ptsCopy, scaleFactor)
                 tvSecondaryReadout.text = "${MeasurementMath.formatArea(area, AreaUnit.SQ_M, pyeongLabel, tatamiLabel, locale)} · " +
@@ -830,17 +1018,30 @@ class ArMeasureActivity : AppCompatActivity(), GLSurfaceView.Renderer {
                 }
             } else {
                 val previewPts = if (!closed && aimPoint != null && ptsCopy.isNotEmpty()) {
-                    ptsCopy + aimPoint
+                    if (canClose) ptsCopy else ptsCopy + aimPoint
                 } else {
                     ptsCopy
                 }
-                val perim = MeasurementMath.polygonPerimeterMeters(previewPts, closed, scaleFactor)
-                val area = MeasurementMath.polygonAreaSqMeters(previewPts, scaleFactor)
-                tvPrimaryReadout.text = MeasurementMath.formatLength(perim, lengthUnit, locale)
-                tvSecondaryReadout.text = if (area > 0.01f) {
-                    "${MeasurementMath.formatArea(area, AreaUnit.SQ_M, pyeongLabel, tatamiLabel, locale)}  (${MeasurementMath.formatArea(area, AreaUnit.PYEONG, pyeongLabel, tatamiLabel, locale)})"
+                val effectiveClosed = closed || canClose
+                val perim = if (mode == MeasureMode.AREA) {
+                    MeasurementMath.polygonPerimeter3DMeters(previewPts, effectiveClosed, scaleFactor)
                 } else {
-                    ""
+                    MeasurementMath.polygonPerimeterMeters(previewPts, effectiveClosed, scaleFactor)
+                }
+                val area = if (mode == MeasureMode.AREA) {
+                    MeasurementMath.polygonArea3DSqMeters(previewPts, scaleFactor)
+                } else {
+                    MeasurementMath.polygonAreaSqMeters(previewPts, scaleFactor)
+                }
+                if (previewPts.size >= 3 && area > 0.0001f) {
+                    tvPrimaryReadout.text = MeasurementMath.formatArea(
+                        area, AreaUnit.SQ_M, pyeongLabel, tatamiLabel, locale
+                    )
+                    tvSecondaryReadout.text = "${MeasurementMath.formatArea(area, secondaryAreaUnit, pyeongLabel, tatamiLabel, locale)}  ·  " +
+                        MeasurementMath.formatLength(perim, lengthUnit, locale)
+                } else {
+                    tvPrimaryReadout.text = MeasurementMath.formatLength(perim, lengthUnit, locale)
+                    tvSecondaryReadout.text = ""
                 }
             }
         }

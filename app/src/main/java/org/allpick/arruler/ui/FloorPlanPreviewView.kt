@@ -156,21 +156,16 @@ class FloorPlanPreviewView @JvmOverloads constructor(
                 gy += gridStep
             }
 
-            val projectedFloor = MeasurementMath.projectToFloorPlane(plan.points)
-            val centered = MeasurementMath.toCentered2D(projectedFloor)
+            val centered = MeasurementMath.toCentered2DForPlan(plan.points, plan.mode)
             if (centered.size < 2) return
 
-            val metrics = MeasurementMath.computeRoomMetrics(
-                floorPoints = projectedFloor,
-                closed = plan.closed,
-                ceilingHeightMeters = plan.ceilingHeightM,
-                scaleFactor = plan.scaleFactor
-            )
+            val metrics = MeasurementMath.computePlanMetrics(plan)
 
-            if (is3D) {
+            if (is3D && metrics.ceilingHeightM > 0.05f) {
+                val scaledPts = centered.map { Vec2(it.x * plan.scaleFactor, it.y * plan.scaleFactor) }
                 draw3DIsometric(
-                    canvas, bounds, centered, plan.closed,
-                    metrics.ceilingHeightM.coerceAtLeast(0.5f),
+                    canvas, bounds, scaledPts, plan.closed,
+                    metrics.ceilingHeightM,
                     metrics.wallLengthsM,
                     yawDeg, pitchDeg, lengthUnit, scaleUnit, lightBlueprintTheme, locale
                 )
@@ -300,7 +295,7 @@ class FloorPlanPreviewView @JvmOverloads constructor(
             }
 
             // Center floor area callout
-            if (floorAreaSqM > 0.01f) {
+            if (floorAreaSqM > 0.0001f) {
                 val primaryArea = MeasurementMath.formatArea(floorAreaSqM, AreaUnit.SQ_M, pyeongLabel, tatamiLabel, locale)
                 val secondaryArea = if (areaUnit != AreaUnit.SQ_M) {
                     MeasurementMath.formatArea(floorAreaSqM, areaUnit, pyeongLabel, tatamiLabel, locale)

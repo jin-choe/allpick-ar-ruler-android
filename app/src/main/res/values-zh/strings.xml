@@ -33,8 +33,9 @@
     <string name="hint_straight_end">对准终点后点击 + 按钮锁定长度</string>
     <string name="hint_area_tap">依次点击各顶点 · 靠近起点时自动闭合</string>
     <string name="hint_floor_step1">第 1/2 步：依次点击房间地面拐角（支持 90° 吸附）</string>
-    <string name="hint_floor_step2">第 2/2 步：对准天花板拐角并点击确认高度</string>
+    <string name="hint_floor_step2">第 2/2 步：向上对准墙角天花板后点击 ✓（或选择预设高度）</string>
     <string name="hint_magnetic_close">已吸附起点！点击 + 按钮闭合图形</string>
+    <string name="hint_area_closed">多边形已闭合！点击 ✓ 或完成保存并查看图纸</string>
 
     <!-- AR Controls -->
     <string name="btn_add_point">标点</string>

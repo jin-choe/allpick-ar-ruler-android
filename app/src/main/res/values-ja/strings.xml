@@ -33,8 +33,9 @@
     <string name="hint_straight_end">終点に照準を合わせて ＋ をタップで確定</string>
     <string name="hint_area_tap">各角をタップ · 始点に近づくと自動で閉じます</string>
     <string name="hint_floor_step1">ステップ 1/2：部屋の床の角を順番にタップ（90°スナップ対応）</string>
-    <string name="hint_floor_step2">ステップ 2/2：天井の角に照準を合わせて高さを確定</string>
+    <string name="hint_floor_step2">ステップ 2/2：角の上の天井に照準を合わせて ✓（またはプリセット）をタップ</string>
     <string name="hint_magnetic_close">始点にスナップ！＋ をタップして図形を閉じます</string>
+    <string name="hint_area_closed">図形が完成しました！✓ または完了をタップして保存・表示</string>
 
     <!-- AR Controls -->
     <string name="btn_add_point">点を追加</string>

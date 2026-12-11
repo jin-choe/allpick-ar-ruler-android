@@ -144,25 +144,34 @@ object PlanExporter {
             subPaint
         )
 
-        // Left: 2D Blueprint, Right: 3D Isometric
-        val leftRect = RectF(48f, 168f, w * 0.54f, h - 250f)
-        val rightRect = RectF(w * 0.56f, 168f, w - 48f, h - 250f)
-        FloorPlanPreviewView.renderPlanToCanvas(
-            canvas, leftRect, plan, false, 38f, 28f,
-            lengthUnit, areaUnit, pyeongLabel, tatamiLabel, lightBlueprintTheme = true
-        )
-        FloorPlanPreviewView.renderPlanToCanvas(
-            canvas, rightRect, plan, true, 38f, 28f,
-            lengthUnit, areaUnit, pyeongLabel, tatamiLabel, lightBlueprintTheme = true
-        )
-
         val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
             strokeWidth = 2f
             color = Color.parseColor("#CBD5E1")
         }
-        canvas.drawRect(leftRect, borderPaint)
-        canvas.drawRect(rightRect, borderPaint)
+        val has3D = plan.ceilingHeightM > 0.05f
+        if (has3D) {
+            // Left: 2D Blueprint, Right: 3D Isometric
+            val leftRect = RectF(48f, 168f, w * 0.54f, h - 250f)
+            val rightRect = RectF(w * 0.56f, 168f, w - 48f, h - 250f)
+            FloorPlanPreviewView.renderPlanToCanvas(
+                canvas, leftRect, plan, false, 38f, 28f,
+                lengthUnit, areaUnit, pyeongLabel, tatamiLabel, lightBlueprintTheme = true
+            )
+            FloorPlanPreviewView.renderPlanToCanvas(
+                canvas, rightRect, plan, true, 38f, 28f,
+                lengthUnit, areaUnit, pyeongLabel, tatamiLabel, lightBlueprintTheme = true
+            )
+            canvas.drawRect(leftRect, borderPaint)
+            canvas.drawRect(rightRect, borderPaint)
+        } else {
+            val fullRect = RectF(48f, 168f, w - 48f, h - 250f)
+            FloorPlanPreviewView.renderPlanToCanvas(
+                canvas, fullRect, plan, false, 38f, 28f,
+                lengthUnit, areaUnit, pyeongLabel, tatamiLabel, lightBlueprintTheme = true
+            )
+            canvas.drawRect(fullRect, borderPaint)
+        }
 
         drawSummaryFooter(context, canvas, RectF(48f, h - 224f, w - 48f, h - 36f), plan, lengthUnit, areaUnit)
     }
@@ -202,24 +211,33 @@ object PlanExporter {
             subPaint
         )
 
-        val rect2d = RectF(48f, 170f, w - 48f, 820f)
-        val rect3d = RectF(48f, 850f, w - 48f, 1380f)
-        FloorPlanPreviewView.renderPlanToCanvas(
-            canvas, rect2d, plan, false, 38f, 28f,
-            lengthUnit, areaUnit, pyeongLabel, tatamiLabel, lightBlueprintTheme = true
-        )
-        FloorPlanPreviewView.renderPlanToCanvas(
-            canvas, rect3d, plan, true, 38f, 28f,
-            lengthUnit, areaUnit, pyeongLabel, tatamiLabel, lightBlueprintTheme = true
-        )
-
         val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
             strokeWidth = 2f
             color = Color.parseColor("#CBD5E1")
         }
-        canvas.drawRect(rect2d, borderPaint)
-        canvas.drawRect(rect3d, borderPaint)
+        val has3D = plan.ceilingHeightM > 0.05f
+        if (has3D) {
+            val rect2d = RectF(48f, 170f, w - 48f, 820f)
+            val rect3d = RectF(48f, 850f, w - 48f, 1380f)
+            FloorPlanPreviewView.renderPlanToCanvas(
+                canvas, rect2d, plan, false, 38f, 28f,
+                lengthUnit, areaUnit, pyeongLabel, tatamiLabel, lightBlueprintTheme = true
+            )
+            FloorPlanPreviewView.renderPlanToCanvas(
+                canvas, rect3d, plan, true, 38f, 28f,
+                lengthUnit, areaUnit, pyeongLabel, tatamiLabel, lightBlueprintTheme = true
+            )
+            canvas.drawRect(rect2d, borderPaint)
+            canvas.drawRect(rect3d, borderPaint)
+        } else {
+            val fullRect = RectF(48f, 170f, w - 48f, 1380f)
+            FloorPlanPreviewView.renderPlanToCanvas(
+                canvas, fullRect, plan, false, 38f, 28f,
+                lengthUnit, areaUnit, pyeongLabel, tatamiLabel, lightBlueprintTheme = true
+            )
+            canvas.drawRect(fullRect, borderPaint)
+        }
 
         drawSummaryFooter(context, canvas, RectF(48f, 1410f, w - 48f, h - 42f), plan, lengthUnit, areaUnit)
     }
@@ -235,9 +253,7 @@ object PlanExporter {
         val locale = Locale.getDefault()
         val pyeongLabel = context.getString(R.string.unit_pyeong)
         val tatamiLabel = context.getString(R.string.unit_tatami)
-        val metrics = MeasurementMath.computeRoomMetrics(
-            plan.points, plan.closed, plan.ceilingHeightM, plan.scaleFactor
-        )
+        val metrics = MeasurementMath.computePlanMetrics(plan)
 
         val bg = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#F1F5F9") }
         canvas.drawRoundRect(box, 16f, 16f, bg)
@@ -252,18 +268,31 @@ object PlanExporter {
             typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
 
-        val cols = listOf(
-            context.getString(R.string.metric_floor_area) to
-                "${MeasurementMath.formatArea(metrics.floorAreaSqM, AreaUnit.SQ_M, pyeongLabel, tatamiLabel, locale)} (${MeasurementMath.formatArea(metrics.floorAreaSqM, AreaUnit.PYEONG, pyeongLabel, tatamiLabel, locale)})",
+        val cols = ArrayList<Pair<String, String>>()
+        if (metrics.floorAreaSqM > 0.0001f) {
+            cols.add(
+                context.getString(R.string.metric_floor_area) to
+                    "${MeasurementMath.formatArea(metrics.floorAreaSqM, AreaUnit.SQ_M, pyeongLabel, tatamiLabel, locale)} (${MeasurementMath.formatArea(metrics.floorAreaSqM, AreaUnit.PYEONG, pyeongLabel, tatamiLabel, locale)})"
+            )
+        }
+        cols.add(
             context.getString(R.string.metric_perimeter) to
-                MeasurementMath.formatLength(metrics.perimeterM, lengthUnit, locale),
-            context.getString(R.string.metric_ceiling_height) to
-                MeasurementMath.formatLength(metrics.ceilingHeightM, lengthUnit, locale),
-            context.getString(R.string.metric_wall_area) to
-                MeasurementMath.formatArea(metrics.wallAreaSqM, areaUnit, pyeongLabel, tatamiLabel, locale),
-            context.getString(R.string.metric_volume) to
-                MeasurementMath.formatVolume(metrics.volumeCubicM, locale)
+                MeasurementMath.formatLength(metrics.perimeterM, lengthUnit, locale)
         )
+        if (plan.ceilingHeightM > 0.05f) {
+            cols.add(
+                context.getString(R.string.metric_ceiling_height) to
+                    MeasurementMath.formatLength(metrics.ceilingHeightM, lengthUnit, locale)
+            )
+            cols.add(
+                context.getString(R.string.metric_wall_area) to
+                    MeasurementMath.formatArea(metrics.wallAreaSqM, areaUnit, pyeongLabel, tatamiLabel, locale)
+            )
+            cols.add(
+                context.getString(R.string.metric_volume) to
+                    MeasurementMath.formatVolume(metrics.volumeCubicM, locale)
+            )
+        }
 
         val colW = (box.width() - 48f) / cols.size
         cols.forEachIndexed { idx, (label, value) ->

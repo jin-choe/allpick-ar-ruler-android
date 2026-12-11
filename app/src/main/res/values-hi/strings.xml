@@ -33,8 +33,9 @@
     <string name="hint_straight_end">अंतिम बिंदु पर निशाना लगाएँ और दूरी लॉक करने के लिए + दबाएँ</string>
     <string name="hint_area_tap">प्रत्येक कोने पर टैप करें · बंद करने के लिए प्रारंभ बिंदु के पास लौटें</string>
     <string name="hint_floor_step1">चरण 1/2: कमरे के फ़र्श के कोनों पर टैप करें (90° स्नैप समर्थित)</string>
-    <string name="hint_floor_step2">चरण 2/2: छत के कोने पर निशाना लगाएँ और ऊँचाई पुष्टि करें</string>
+    <string name="hint_floor_step2">चरण 2/2: कोने के ऊपर छत पर निशाना लगाएँ और ✓ (या प्रीसेट) दबाएँ</string>
     <string name="hint_magnetic_close">प्रारंभ बिंदु से स्नैप! बंद करने के लिए + दबाएँ</string>
+    <string name="hint_area_closed">आकृति बंद हो गई! सहेजने के लिए ✓ या पूर्ण दबाएँ</string>
 
     <!-- AR Controls -->
     <string name="btn_add_point">बिंदु जोड़ें</string>

@@ -11,8 +11,8 @@ android {
         applicationId = "org.allpick.arruler"
         minSdk = 24
         targetSdk = 36
-        versionCode = 7
-        versionName = "1.2.2"
+        versionCode = 8
+        versionName = "1.2.3"
 
         // Google official AdMob test IDs by default (real IDs injected via CI secrets).
         val admobAppId = System.getenv("ADMOB_APP_ID")?.trim().takeUnless { it.isNullOrEmpty() }
@@ -119,6 +119,9 @@ dependencies {
 
     // Google Play Billing (Ad-Free Subscriptions)
     implementation("com.android.billingclient:billing-ktx:8.0.0")
+
+    // Google Play In-App Review
+    implementation("com.google.android.play:review-ktx:2.0.2")
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.14.1")

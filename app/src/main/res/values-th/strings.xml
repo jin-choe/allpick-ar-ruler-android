@@ -137,4 +137,10 @@
     <string name="billing_restore_found">กู้คืนสมาชิกแบบไร้โฆษณาสำเร็จแล้ว!</string>
     <string name="billing_restore_empty">ไม่พบสมาชิกแบบไร้โฆษณาที่ใช้งานอยู่</string>
     <string name="billing_error">การชำระเงินล้มเหลว โปรดลองอีกครั้งในภายหลัง</string>
+
+    <!-- In-App Feedback & Bug Report -->
+    <string name="btn_bug_report">แจ้งปัญหา / ข้อเสนอแนะ</string>
+    <string name="bug_report_email_subject">แจ้งปัญหา / ข้อเสนอแนะ</string>
+    <string name="bug_report_email_body_hint">กรุณาอธิบายปัญหาหรือข้อเสนอแนะด้านล่าง:</string>
+    <string name="bug_report_no_email_app">ไม่พบแอปอีเมล คัดลอกอีเมลติดต่อแล้ว: %1$s</string>
 </resources>

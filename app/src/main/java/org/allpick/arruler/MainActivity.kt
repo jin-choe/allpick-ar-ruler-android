@@ -33,6 +33,7 @@ class MainActivity : AppCompatActivity() {
 
     private var bannerAdView: AdView? = null
     private var returnedFromAr: Boolean = false
+    private var savedPlansCountBeforeAr: Int = 0
     private lateinit var bannerAdContainer: FrameLayout
     private lateinit var btnRemoveAds: TextView
     private lateinit var btnLanguage: TextView
@@ -102,6 +103,10 @@ class MainActivity : AppCompatActivity() {
             openDemoFloorPlan()
         }
 
+        findViewById<TextView>(R.id.tvBugReportLink).setOnClickListener {
+            AppFeedbackHelper.openBugReportEmail(this)
+        }
+
         // Attach dynamic Allpick Cross-Promo & AdMob Banner (respecting Ad-Free status)
         AllpickCrossPromo.attach(this, findViewById(R.id.crossPromoContainer))
         updateAdFreeUi()
@@ -116,7 +121,12 @@ class MainActivity : AppCompatActivity() {
         renderSavedPlans()
         if (returnedFromAr) {
             returnedFromAr = false
-            AdManager.maybeShowInterstitial(this) {}
+            val createdNewPlan = RulerPrefs.getSavedPlans(this).size > savedPlansCountBeforeAr
+            AdManager.maybeShowInterstitial(this) {
+                if (createdNewPlan) {
+                    AppFeedbackHelper.recordSuccessAndMaybePrompt(this)
+                }
+            }
         }
     }
 
@@ -155,6 +165,7 @@ class MainActivity : AppCompatActivity() {
     private fun launchArMode(mode: MeasureMode) {
         AdManager.showBeforeAction(this) {
             if (isFinishing || isDestroyed) return@showBeforeAction
+            savedPlansCountBeforeAr = RulerPrefs.getSavedPlans(this).size
             returnedFromAr = true
             val intent = Intent(this, ArMeasureActivity::class.java).apply {
                 putExtra(ArMeasureActivity.EXTRA_MODE, mode.id)

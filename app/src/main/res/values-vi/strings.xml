@@ -137,4 +137,10 @@
     <string name="billing_restore_found">Đã khôi phục gói không quảng cáo!</string>
     <string name="billing_restore_empty">Không tìm thấy gói không quảng cáo nào đang hoạt động.</string>
     <string name="billing_error">Thanh toán thất bại. Vui lòng thử lại sau.</string>
+
+    <!-- In-App Feedback & Bug Report -->
+    <string name="btn_bug_report">Báo lỗi / Góp ý</string>
+    <string name="bug_report_email_subject">Báo lỗi / Góp ý</string>
+    <string name="bug_report_email_body_hint">Vui lòng mô tả sự cố hoặc góp ý bên dưới:</string>
+    <string name="bug_report_no_email_app">Không tìm thấy ứng dụng email. Đã sao chép email: %1$s</string>
 </resources>

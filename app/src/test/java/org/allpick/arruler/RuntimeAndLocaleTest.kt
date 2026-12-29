@@ -442,6 +442,32 @@ class RuntimeAndLocaleTest {
         bmp.recycle()
     }
 
+    @Test
+    fun appFeedbackHelper_enforcesReviewCooldownAndBuildsDiagnosticMailIntent() {
+        val activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        try {
+            AppFeedbackHelper.resetForTest(activity)
+            val tvBug = activity.findViewById<TextView>(R.id.tvBugReportLink)
+            assertNotNull(tvBug)
+            assertEquals(View.VISIBLE, tvBug.visibility)
+
+            val t0 = 1_700_000_000_000L
+            assertFalse(AppFeedbackHelper.recordSuccessAndMaybePrompt(activity, t0))
+            assertTrue(AppFeedbackHelper.recordSuccessAndMaybePrompt(activity, t0 + 1_000L))
+            assertFalse(AppFeedbackHelper.recordSuccessAndMaybePrompt(activity, t0 + 10L * 24L * 60L * 60L * 1000L))
+            assertTrue(AppFeedbackHelper.recordSuccessAndMaybePrompt(activity, t0 + AppFeedbackHelper.REVIEW_COOLDOWN_MS + 5_000L))
+
+            val intent = AppFeedbackHelper.buildBugReportIntent(activity)
+            assertEquals(Intent.ACTION_SENDTO, intent.action)
+            assertEquals("mailto:", intent.dataString)
+            assertEquals(AppFeedbackHelper.SUPPORT_EMAIL, intent.getStringArrayExtra(Intent.EXTRA_EMAIL)?.first())
+            assertTrue(intent.getStringExtra(Intent.EXTRA_SUBJECT).orEmpty().contains(BuildConfig.VERSION_NAME))
+            assertTrue(intent.getStringExtra(Intent.EXTRA_TEXT).orEmpty().contains(activity.packageName))
+        } finally {
+            AppFeedbackHelper.resetForTest(activity)
+        }
+    }
+
     private fun buildTestPerspectiveVpMatrix(
         eyeX: Float,
         eyeY: Float,

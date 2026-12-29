@@ -137,4 +137,10 @@
     <string name="billing_restore_found">Ad-Free subscription restored!</string>
     <string name="billing_restore_empty">No active Ad-Free subscription found.</string>
     <string name="billing_error">Billing failed. Please try again later.</string>
+
+    <!-- In-App Feedback & Bug Report -->
+    <string name="btn_bug_report">Report a Bug / Feedback</string>
+    <string name="bug_report_email_subject">Bug Report / Feedback</string>
+    <string name="bug_report_email_body_hint">Please describe the issue or feedback below:</string>
+    <string name="bug_report_no_email_app">No email app found. Support email copied: %1$s</string>
 </resources>

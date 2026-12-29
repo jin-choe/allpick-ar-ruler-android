@@ -401,6 +401,22 @@
                 android:layout_marginTop="14dp"
                 android:orientation="vertical"
                 android:visibility="gone" />
+
+            <!-- One-Tap Bug Report / Feedback Footer -->
+            <TextView
+                android:id="@+id/tvBugReportLink"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="40dp"
+                android:padding="8dp"
+                android:text="@string/btn_bug_report"
+                android:textColor="@color/text_secondary"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
         </LinearLayout>
     </ScrollView>
 

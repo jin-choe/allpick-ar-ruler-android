@@ -137,4 +137,10 @@
     <string name="billing_restore_found">Подписка без рекламы восстановлена!</string>
     <string name="billing_restore_empty">Активная подписка без рекламы не найдена.</string>
     <string name="billing_error">Ошибка оплаты. Пожалуйста, попробуйте позже.</string>
+
+    <!-- In-App Feedback & Bug Report -->
+    <string name="btn_bug_report">Сообщить об ошибке / Отзыв</string>
+    <string name="bug_report_email_subject">Сообщение об ошибке / Отзыв</string>
+    <string name="bug_report_email_body_hint">Пожалуйста, опишите проблему или предложение ниже:</string>
+    <string name="bug_report_no_email_app">Почтовое приложение не найдено. Адрес скопирован: %1$s</string>
 </resources>

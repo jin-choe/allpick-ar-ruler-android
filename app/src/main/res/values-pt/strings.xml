@@ -137,4 +137,10 @@
     <string name="billing_restore_found">Assinatura sem anúncios restaurada!</string>
     <string name="billing_restore_empty">Nenhuma assinatura sem anúncios ativa encontrada.</string>
     <string name="billing_error">Falha na cobrança. Tente novamente mais tarde.</string>
+
+    <!-- In-App Feedback & Bug Report -->
+    <string name="btn_bug_report">Relatar erro / Feedback</string>
+    <string name="bug_report_email_subject">Relato de erro / Feedback</string>
+    <string name="bug_report_email_body_hint">Descreva o problema ou sugestão abaixo:</string>
+    <string name="bug_report_no_email_app">Nenhum app de e-mail encontrado. E-mail copiado: %1$s</string>
 </resources>

@@ -137,4 +137,10 @@
     <string name="billing_restore_found">¡Suscripción sin anuncios restaurada!</string>
     <string name="billing_restore_empty">No se encontró ninguna suscripción sin anuncios activa.</string>
     <string name="billing_error">Error en la facturación. Inténtalo de nuevo más tarde.</string>
+
+    <!-- In-App Feedback & Bug Report -->
+    <string name="btn_bug_report">Reportar error / Comentarios</string>
+    <string name="bug_report_email_subject">Reporte de error / Comentarios</string>
+    <string name="bug_report_email_body_hint">Describe el problema o sugerencia a continuación:</string>
+    <string name="bug_report_no_email_app">No se encontró app de correo. Correo copiado: %1$s</string>
 </resources>

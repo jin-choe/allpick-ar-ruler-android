@@ -272,7 +272,7 @@ class FloorPlanActivity : AppCompatActivity() {
                 Toast.LENGTH_LONG
             ).show()
 
-            val afterAd = {
+            val afterAd: () -> Unit = {
                 if (share) {
                     val shareIntent = Intent(Intent.ACTION_SEND).apply {
                         type = result.mimeType
@@ -281,6 +281,8 @@ class FloorPlanActivity : AppCompatActivity() {
                         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     }
                     startActivity(Intent.createChooser(shareIntent, getString(R.string.btn_share_plan)))
+                } else {
+                    AppFeedbackHelper.recordSuccessAndMaybePrompt(this)
                 }
             }
             AdManager.maybeShowInterstitial(this, afterAd)

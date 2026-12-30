@@ -137,6 +137,8 @@
     <string name="billing_restore_found">Подписка без рекламы восстановлена!</string>
     <string name="billing_restore_empty">Активная подписка без рекламы не найдена.</string>
     <string name="billing_error">Ошибка оплаты. Пожалуйста, попробуйте позже.</string>
+    <string name="billing_purchase_failed">Не удалось завершить покупку. Попробуйте ещё раз.</string>
+    <string name="btn_manage_subscription">Управление подпиской</string>
 
     <!-- In-App Feedback & Bug Report -->
     <string name="btn_bug_report">Сообщить об ошибке / Отзыв</string>

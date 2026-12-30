@@ -137,6 +137,8 @@
     <string name="billing_restore_found">กู้คืนสมาชิกแบบไร้โฆษณาสำเร็จแล้ว!</string>
     <string name="billing_restore_empty">ไม่พบสมาชิกแบบไร้โฆษณาที่ใช้งานอยู่</string>
     <string name="billing_error">การชำระเงินล้มเหลว โปรดลองอีกครั้งในภายหลัง</string>
+    <string name="billing_purchase_failed">ไม่สามารถดำเนินการซื้อให้เสร็จสมบูรณ์ได้ โปรดลองอีกครั้ง</string>
+    <string name="btn_manage_subscription">จัดการการสมัครสมาชิก</string>
 
     <!-- In-App Feedback & Bug Report -->
     <string name="btn_bug_report">แจ้งปัญหา / ข้อเสนอแนะ</string>

@@ -137,6 +137,8 @@
     <string name="billing_restore_found">已恢复无广告订阅！</string>
     <string name="billing_restore_empty">未找到有效的无广告订阅。</string>
     <string name="billing_error">结算失败，请稍后重试。</string>
+    <string name="billing_purchase_failed">无法完成购买，请重试。</string>
+    <string name="btn_manage_subscription">管理订阅</string>
 
     <!-- In-App Feedback & Bug Report -->
     <string name="btn_bug_report">问题反馈 · 联系我们</string>

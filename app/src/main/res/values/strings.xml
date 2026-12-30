@@ -137,6 +137,8 @@
     <string name="billing_restore_found">Ad-Free subscription restored!</string>
     <string name="billing_restore_empty">No active Ad-Free subscription found.</string>
     <string name="billing_error">Billing failed. Please try again later.</string>
+    <string name="billing_purchase_failed">Could not complete the purchase. Please try again.</string>
+    <string name="btn_manage_subscription">Manage Subscription</string>
 
     <!-- In-App Feedback & Bug Report -->
     <string name="btn_bug_report">Report a Bug / Feedback</string>

@@ -137,6 +137,8 @@
     <string name="billing_restore_found">広告非表示サブスクリプションを復元しました！</string>
     <string name="billing_restore_empty">有効な広告非表示サブスクリプションが見つかりませんでした。</string>
     <string name="billing_error">決済処理に失敗しました。しばらくしてからお試しください。</string>
+    <string name="billing_purchase_failed">購入を完了できませんでした。もう一度お試しください。</string>
+    <string name="btn_manage_subscription">サブスクリプションを管理</string>
 
     <!-- In-App Feedback & Bug Report -->
     <string name="btn_bug_report">不具合報告・お問い合わせ</string>

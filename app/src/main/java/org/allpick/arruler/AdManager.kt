@@ -42,6 +42,14 @@ object AdManager {
     private fun isRobolectric(): Boolean =
         Build.FINGERPRINT.contains("robolectric", ignoreCase = true)
 
+    fun clearCachedAd() {
+        synchronized(adLock) {
+            interstitialAd = null
+            isLoading = false
+        }
+        flushPendingCallbacks(null)
+    }
+
     fun attachBanner(activity: Activity, container: ViewGroup?): AdView? {
         if (container == null) return null
         if (AdFreeBillingManager.isAdFree(activity)) {

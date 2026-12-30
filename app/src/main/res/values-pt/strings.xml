@@ -137,6 +137,8 @@
     <string name="billing_restore_found">Assinatura sem anúncios restaurada!</string>
     <string name="billing_restore_empty">Nenhuma assinatura sem anúncios ativa encontrada.</string>
     <string name="billing_error">Falha na cobrança. Tente novamente mais tarde.</string>
+    <string name="billing_purchase_failed">Não foi possível concluir a compra. Tente novamente.</string>
+    <string name="btn_manage_subscription">Gerenciar assinatura</string>
 
     <!-- In-App Feedback & Bug Report -->
     <string name="btn_bug_report">Relatar erro / Feedback</string>

@@ -137,6 +137,8 @@
     <string name="billing_restore_found">विज्ञापन-मुक्त सदस्यता पुनर्स्थापित हो गई!</string>
     <string name="billing_restore_empty">कोई सक्रिय विज्ञापन-मुक्त सदस्यता नहीं मिली।</string>
     <string name="billing_error">बिलिंग विफल रही। कृपया बाद में पुनः प्रयास करें।</string>
+    <string name="billing_purchase_failed">खरीद पूरी नहीं हो सकी। कृपया पुनः प्रयास करें।</string>
+    <string name="btn_manage_subscription">सदस्यता प्रबंधित करें</string>
 
     <!-- In-App Feedback & Bug Report -->
     <string name="btn_bug_report">बग रिपोर्ट / फ़ीडबैक</string>

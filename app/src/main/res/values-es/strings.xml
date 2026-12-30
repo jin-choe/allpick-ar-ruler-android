@@ -137,6 +137,8 @@
     <string name="billing_restore_found">¡Suscripción sin anuncios restaurada!</string>
     <string name="billing_restore_empty">No se encontró ninguna suscripción sin anuncios activa.</string>
     <string name="billing_error">Error en la facturación. Inténtalo de nuevo más tarde.</string>
+    <string name="billing_purchase_failed">No se pudo completar la compra. Inténtalo de nuevo.</string>
+    <string name="btn_manage_subscription">Gestionar suscripción</string>
 
     <!-- In-App Feedback & Bug Report -->
     <string name="btn_bug_report">Reportar error / Comentarios</string>

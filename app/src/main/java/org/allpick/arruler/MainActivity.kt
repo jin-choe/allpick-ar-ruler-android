@@ -34,7 +34,9 @@ class MainActivity : AppCompatActivity() {
     private var bannerAdView: AdView? = null
     private var returnedFromAr: Boolean = false
     private var savedPlansCountBeforeAr: Int = 0
+    private var launchingArMode: Boolean = false
     private lateinit var bannerAdContainer: FrameLayout
+    private lateinit var crossPromoContainer: LinearLayout
     private lateinit var btnRemoveAds: TextView
     private lateinit var btnLanguage: TextView
     private lateinit var tvCalibrationStatus: TextView
@@ -62,6 +64,7 @@ class MainActivity : AppCompatActivity() {
         btnLanguage = findViewById(R.id.btnLanguage)
         btnRemoveAds = findViewById(R.id.btnRemoveAds)
         bannerAdContainer = findViewById(R.id.bannerAdContainer)
+        crossPromoContainer = findViewById(R.id.crossPromoContainer)
         tvCalibrationStatus = findViewById(R.id.tvCalibrationStatus)
         btnHomeUnit = findViewById(R.id.btnHomeUnit)
         tvEmptyPlans = findViewById(R.id.tvEmptyPlans)
@@ -108,12 +111,12 @@ class MainActivity : AppCompatActivity() {
         }
 
         // Attach dynamic Allpick Cross-Promo & AdMob Banner (respecting Ad-Free status)
-        AllpickCrossPromo.attach(this, findViewById(R.id.crossPromoContainer))
         updateAdFreeUi()
     }
 
     override fun onResume() {
         super.onResume()
+        launchingArMode = false
         AdFreeBillingManager.refreshPurchases(this)
         updateAdFreeUi()
         bannerAdView?.resume()
@@ -136,6 +139,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        launchingArMode = false
         AdFreeBillingManager.removeListener(adFreeListener)
         bannerAdView?.destroy()
         bannerAdView = null
@@ -151,6 +155,8 @@ class MainActivity : AppCompatActivity() {
             bannerAdView = null
             bannerAdContainer.removeAllViews()
             bannerAdContainer.visibility = View.GONE
+            crossPromoContainer.removeAllViews()
+            crossPromoContainer.visibility = View.GONE
         } else {
             btnRemoveAds.text = getString(R.string.btn_remove_ads)
             btnRemoveAds.setTextColor(Color.parseColor("#FBBF24"))
@@ -158,12 +164,20 @@ class MainActivity : AppCompatActivity() {
             if (bannerAdView == null) {
                 bannerAdView = AdManager.attachBanner(this, bannerAdContainer)
             }
+            if (crossPromoContainer.childCount == 0) {
+                AllpickCrossPromo.attach(this, crossPromoContainer)
+            } else {
+                crossPromoContainer.visibility = View.VISIBLE
+            }
             AdManager.preloadInterstitial(this)
         }
     }
 
     private fun launchArMode(mode: MeasureMode) {
+        if (launchingArMode) return
+        launchingArMode = true
         AdManager.showBeforeAction(this) {
+            launchingArMode = false
             if (isFinishing || isDestroyed) return@showBeforeAction
             savedPlansCountBeforeAr = RulerPrefs.getSavedPlans(this).size
             returnedFromAr = true

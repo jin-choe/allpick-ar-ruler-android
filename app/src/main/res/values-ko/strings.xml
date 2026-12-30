@@ -137,6 +137,8 @@
     <string name="billing_restore_found">광고 제거 구독이 복원되었습니다!</string>
     <string name="billing_restore_empty">활성화된 광고 제거 구독 내역이 없습니다.</string>
     <string name="billing_error">결제 처리에 실패했습니다. 잠시 후 다시 시도해 주세요.</string>
+    <string name="billing_purchase_failed">결제를 완료하지 못했습니다. 다시 시도해 주세요.</string>
+    <string name="btn_manage_subscription">구독 관리</string>
 
     <!-- In-App Feedback & Bug Report -->
     <string name="btn_bug_report">버그 신고 · 문의하기</string>
